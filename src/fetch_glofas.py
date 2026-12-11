@@ -37,7 +37,8 @@ import xarray as xr
 # Main Mekong channel just upstream of Kratie. The cell nearest Kratie TOWN
 # (12.48N, 106.02E) is a tributary carrying only a few m3/s, so the box is
 # deliberately centred slightly west.
-AREA = [12.65, 105.85, 12.40, 106.10]  # N, W, S, E
+AREA = [12.65, 105.85, 12.40, 106.10]  # N, W, S, E (numbers, not strings)
+VARIABLE = "average_river_discharge_in_the_last_24_hours"
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -58,7 +59,8 @@ def download(start_year: int, end_year: int, target: pathlib.Path) -> None:
             "system_version": ["version_4_0"],
             "hydrological_model": ["lisflood"],
             "product_type": ["consolidated"],
-            "variable": ["river_discharge_in_the_last_24_hours"],
+            "variable": [VARIABLE],
+            "timespan": ["time_mean"],
             "year": years,
             "month": months,
             "day": days,
@@ -72,7 +74,7 @@ def download(start_year: int, end_year: int, target: pathlib.Path) -> None:
 
 def to_monthly(nc_path: pathlib.Path, out_csv: pathlib.Path) -> pd.DataFrame:
     ds = xr.open_dataset(nc_path)
-    var = "river_discharge_in_the_last_24_hours"
+    var = VARIABLE
     if var not in ds:
         var = [v for v in ds.data_vars if "discharge" in v.lower()][0]
 
