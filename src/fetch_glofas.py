@@ -7,20 +7,31 @@ Source: CEMS Early Warning Data Store, dataset "cems-glofas-historical"
 Requirements
 ------------
 1. Free account at https://ewds.climate.copernicus.eu
-2. Licence accepted once on the dataset's Download tab (otherwise HTTP 403).
+2. Licence accepted once at
+   https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical?tab=download#manage-licences
+   (skipping this gives HTTP 403 "required licences not accepted").
 3. Credentials in ~/.cdsapirc:
        url: https://ewds.climate.copernicus.eu/api
        key: <your key>
-4. pip install cdsapi xarray netCDF4 pandas
+4. pip install cdsapi xarray netCDF4 pandas requests
+
+Note on chunking
+----------------
+The Data Store enforces a per-request "cost limit"; asking for 47 years of
+daily data at once returns 403 "Your request is too large". For a single-cell
+box the ceiling is about ONE year per request, so the download is split into
+one-year chunks, each cached on disk, so an interrupted run resumes where it
+stopped.
 
 Usage
 -----
-    python src/fetch_glofas.py                 # 1979 -> 2025
+    python src/fetch_glofas.py                        # 1979 -> 2025
     python src/fetch_glofas.py --start-year 1997
+    python src/fetch_glofas.py --chunk-years 2        # for a larger area box
 
 Output
 ------
-data/raw/glofas_kratie_daily.nc          gridded daily discharge
+data/raw/glofas_kratie_daily.nc          merged gridded daily discharge
 data/processed/glofas_kratie_monthly.csv monthly mean discharge
 """
 
@@ -29,6 +40,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import pathlib
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import cdsapi
 import pandas as pd
@@ -37,23 +49,22 @@ import xarray as xr
 # Main Mekong channel just upstream of Kratie. The cell nearest Kratie TOWN
 # (12.48N, 106.02E) is a tributary carrying only a few m3/s, so the box is
 # deliberately centred slightly west.
-AREA = [12.65, 105.85, 12.40, 106.10]  # N, W, S, E (numbers, not strings)
+# Single GloFAS cell on the main channel (centre ~12.525N, 105.925E). Kept to one
+# cell because the Data Store's cost limit scales with cells x timesteps: a
+# 36-cell box caps out at well under a year of daily data.
+AREA = [12.55, 105.90, 12.50, 105.95]  # N, W, S, E (numbers, not strings)
 VARIABLE = "average_river_discharge_in_the_last_24_hours"
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
+CHUNKS = RAW / "chunks"
 PROCESSED = ROOT / "data" / "processed"
 
 DATASET = "cems-glofas-historical"
 
 
-def download(start_year: int, end_year: int, target: pathlib.Path) -> None:
-    client = cdsapi.Client()
-    years = [str(y) for y in range(start_year, end_year + 1)]
-    months = [f"{m:02d}" for m in range(1, 13)]
-    days = [f"{d:02d}" for d in range(1, 32)]
-
-    client.retrieve(
+def retrieve_chunk(client: cdsapi.Client, years: list[str], target: pathlib.Path) -> None:
+    result = client.retrieve(
         DATASET,
         {
             "system_version": ["version_4_0"],
@@ -62,35 +73,82 @@ def download(start_year: int, end_year: int, target: pathlib.Path) -> None:
             "variable": [VARIABLE],
             "timespan": ["time_mean"],
             "year": years,
-            "month": months,
-            "day": days,
+            "month": [f"{m:02d}" for m in range(1, 13)],
+            "day": [f"{d:02d}" for d in range(1, 32)],
             "area": AREA,
             "data_format": "netcdf",
             "download_format": "unarchived",
         },
         str(target),
-    ).download()
+    )
+    # Some cdsapi builds download straight to `target` and return the path as a
+    # string; newer ones return a Result that still needs .download().
+    if hasattr(result, "download"):
+        result.download(str(target))
+
+
+def _fetch_one(y0: int, y1: int) -> str:
+    """Download one chunk in its own client, so chunks can run concurrently."""
+    target = CHUNKS / f"glofas_kratie_{y0}_{y1}.nc"
+    if target.exists() and target.stat().st_size > 0:
+        return f"[skip] {y0}-{y1}"
+    print(f"[get ] {y0}-{y1}", flush=True)
+    retrieve_chunk(cdsapi.Client(quiet=True), [str(y) for y in range(y0, y1 + 1)], target)
+    return f"[done] {y0}-{y1}"
+
+
+def download_all(start_year: int, end_year: int, chunk_years: int, workers: int) -> pathlib.Path:
+    CHUNKS.mkdir(parents=True, exist_ok=True)
+    jobs = [
+        (y0, min(y0 + chunk_years - 1, end_year))
+        for y0 in range(start_year, end_year + 1, chunk_years)
+    ]
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(_fetch_one, y0, y1): (y0, y1) for y0, y1 in jobs}
+        for fut in as_completed(futures):
+            y0, y1 = futures[fut]
+            try:
+                print(fut.result(), flush=True)
+            except Exception as exc:
+                print(f"[FAIL] {y0}-{y1}: {type(exc).__name__}: {exc}", flush=True)
+
+    parts = sorted(CHUNKS.glob("glofas_kratie_*.nc"))
+    if not parts:
+        raise SystemExit("no chunk files were downloaded")
+
+    merged = xr.open_mfdataset(parts, combine="by_coords")
+    merged_path = RAW / "glofas_kratie_daily.nc"
+    merged.to_netcdf(merged_path)
+    print(f"merged {len(parts)} chunks -> {merged_path}")
+    return merged_path
 
 
 def to_monthly(nc_path: pathlib.Path, out_csv: pathlib.Path) -> pd.DataFrame:
     ds = xr.open_dataset(nc_path)
-    var = VARIABLE
-    if var not in ds:
-        var = [v for v in ds.data_vars if "discharge" in v.lower()][0]
+    var = VARIABLE if VARIABLE in ds else [v for v in ds.data_vars if "discharge" in v.lower()][0]
 
-    # Collapse the small requested box to its mean cell; with a ~7 km box this
-    # stays on the main channel rather than mixing in floodplain cells.
-    series = ds[var].mean(dim=[d for d in ("latitude", "longitude") if d in ds[var].dims])
-    daily = series.to_pandas()
+    # Collapse the ~7 km box to its mean cell; it stays on the main channel
+    # rather than mixing in floodplain cells.
+    field = ds[var]
+    spare = [d for d in field.dims if d not in ("time", "latitude", "longitude", "valid_time")]
+    if spare:
+        field = field.isel({d: 0 for d in spare}, drop=True)
+    spatial = [d for d in field.dims if d in ("latitude", "longitude")]
+    if spatial:
+        field = field.mean(dim=spatial)
+
+    daily = field.to_pandas()
     daily.index = pd.to_datetime(daily.index)
-    daily = daily.sort_index()
+    daily = pd.Series(daily.values, index=daily.index).sort_index()
+    daily = daily[~daily.index.duplicated(keep="last")]
 
     monthly = daily.resample("MS").mean().to_frame("discharge_m3s")
     monthly["year"] = monthly.index.year
     monthly["month"] = monthly.index.month
     monthly.to_csv(out_csv, date_format="%Y-%m-%d")
 
-    print(f"daily:   {len(daily)} points, {daily.index.min().date()} to {daily.index.max().date()}")
+    print(f"\ndaily:   {len(daily)} points, {daily.index.min().date()} to {daily.index.max().date()}")
     print(f"monthly: {len(monthly)} points -> {out_csv}")
     print(f"range:   {monthly['discharge_m3s'].min():.0f} to {monthly['discharge_m3s'].max():.0f} m3/s")
     print("\nmean by calendar month:")
@@ -102,17 +160,19 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--start-year", type=int, default=1979)
     ap.add_argument("--end-year", type=int, default=2025)
+    ap.add_argument("--chunk-years", type=int, default=1)
+    ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
 
     RAW.mkdir(parents=True, exist_ok=True)
     PROCESSED.mkdir(parents=True, exist_ok=True)
     nc_path = RAW / "glofas_kratie_daily.nc"
 
-    if nc_path.exists():
-        print(f"reusing existing download: {nc_path}")
+    if not nc_path.exists():
+        print(f"requesting {DATASET} {args.start_year}-{args.end_year}, area {AREA}")
+        nc_path = download_all(args.start_year, args.end_year, args.chunk_years, args.workers)
     else:
-        print(f"requesting {DATASET} {args.start_year}-{args.end_year} for area {AREA}")
-        download(args.start_year, args.end_year, nc_path)
+        print(f"reusing existing download: {nc_path}")
 
     to_monthly(nc_path, PROCESSED / "glofas_kratie_monthly.csv")
     print(f"\nfinished {dt.datetime.now():%Y-%m-%d %H:%M}")
