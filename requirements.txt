@@ -1,0 +1,10 @@
+pandas
+numpy
+matplotlib
+scipy
+statsmodels
+xarray
+netCDF4
+requests
+cdsapi
+jupyter

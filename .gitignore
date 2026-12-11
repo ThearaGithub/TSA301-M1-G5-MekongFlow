@@ -1,0 +1,26 @@
+# Data (too large to commit; download from the sources in README)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.nc
+*.grib
+*.grib2
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Outputs
+figures/*.png
+!figures/
