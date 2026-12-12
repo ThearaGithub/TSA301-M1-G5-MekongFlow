@@ -230,6 +230,23 @@
 
 ---
 
+## Appendix slides (only if a marker asks)
+
+These three slides are backup. Do not present them in the twelve minutes.
+
+### Slide 17. Reproducibility (backup)
+
+> Everything is in the repository. CP1 is the exploratory notebook, CP2 fits the models, runs the backtest and produces the forecast. Both are executed end to end and the README gives the exact commands to rebuild the data and re-run them. Every number on the slides comes from those two notebooks.
+
+### Slide 18. Model equations (backup)
+
+> These are the two estimated models in full. The SARIMA has one autoregressive term, one seasonal difference, and seasonal moving-average terms at lags 12 and 24. The ETS is additive error, no trend, additive seasonality. Nothing was tuned by hand; both were estimated by maximum likelihood in statsmodels.
+
+### Slide 19. Sensitivity checks (backup)
+
+> We re-ran the comparisons that could have been arbitrary. Changing the ETS initialisation from estimated to heuristic gives 3,575 instead of 3,761, still behind SARIMA. Picking any of the top three SARIMA orders changes AICc by less than two points and does not change the ranking. The conclusion survives all of them.
+
+---
 
 ## Q&A preparation
 
