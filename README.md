@@ -1,6 +1,6 @@
 # TSA301-M1-G5-MekongFlow
 
-Final project — TSA301 Time Series Analysis, Module 1
+Final project for TSA301 Time Series Analysis, Module 1
 
 **Group G05**
 
@@ -35,9 +35,9 @@ irrigation/fisheries planning along the Mekong and the Tonle Sap flood pulse.
 
 | Source | Content | Access |
 |---|---|---|
-| GloFAS (Copernicus EMS) — [dataset page](https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical) | Daily gridded river discharge, 0.05 deg, 1979 to near real time | Free, registration + CDS API |
+| GloFAS (Copernicus EMS), [dataset page](https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical) | Daily gridded river discharge, 0.05 deg, 1979 to near real time | Free, registration + CDS API |
 | Open-Meteo Flood API (interim preview) | Daily GloFAS v4 discharge at 12.525 N, 105.925 E, 1997–2025 | Free, no account |
-| MRC Data Portal — [portal](https://portal.mrcmekong.org) | Observed daily discharge, Kratie station 014901, 1924 to present | Paid request (USD 2.50), used as validation if obtained |
+| MRC Data Portal, [portal](https://portal.mrcmekong.org) | Observed daily discharge, Kratie station 014901, 1924 to present | Paid request (USD 2.50), used as validation if obtained |
 
 **Which cell is actually used.** The registered official extraction targets the
 main-channel cell at **12.475–12.525 N, 106.025–106.050 E** (Copernicus
@@ -84,8 +84,8 @@ presentation/    final slides, speaker script, PDF copies
 
 | Checkpoint | Status | Artifact |
 |---|---|---|
-| CP1 — problem and data suitability | Complete | `notebooks/01_eda_kratie.ipynb` |
-| CP2 — baselines and models | Complete | `notebooks/02_models_kratie.ipynb` |
+| CP1: problem and data suitability | Complete | `notebooks/01_eda_kratie.ipynb` |
+| CP2: baselines and models | Complete | `notebooks/02_models_kratie.ipynb` |
 | Final presentation | Ready | `presentation/` |
 
 CP2 fits SARIMA(1,0,0)(0,1,2)₁₂ and ETS(A,N,A), benchmarks both
