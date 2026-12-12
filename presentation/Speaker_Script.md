@@ -21,7 +21,7 @@
 2. The script is written to be **spoken**, not read word for word. Learn the first and last sentence of your section, then talk to the slide.
 3. Each section is about **390 spoken words ≈ 3 minutes** at a calm pace (130 words per minute). If you speak faster, slow down; do not add content.
 4. The clock is cumulative. If a speaker runs over, the next speaker absorbs it by dropping the bracketed `[optional]` sentences.
-5. Never read a number that is not on the slide. Every number in the script is on a slide or in the appendix.
+5. Never read a number that is not on the slide. Where the script rounds a figure on purpose (12,000 for 12,168; "15 to 19 percent"; "about 24,900 to 42,100"), the exact value is on the slide or in the appendix; keep the rounded form and do not read decimals aloud.
 
 ### If you are running late
 - Theara: drop the third bullet on slide 5 (peak-height point).
