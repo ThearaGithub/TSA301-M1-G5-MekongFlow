@@ -110,25 +110,45 @@ def _fetch_one(y0: int, y1: int, attempts: int = 4) -> str:
     raise RuntimeError(f"{y0}-{y1} failed after {attempts} attempts: {last}")
 
 
-def download_all(start_year: int, end_year: int, chunk_years: int, workers: int) -> pathlib.Path:
+def download_all(
+    start_year: int, end_year: int, chunk_years: int, workers: int, max_new: int | None
+) -> pathlib.Path:
     CHUNKS.mkdir(parents=True, exist_ok=True)
     jobs = [
         (y0, min(y0 + chunk_years - 1, end_year))
         for y0 in range(start_year, end_year + 1, chunk_years)
     ]
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = {pool.submit(_fetch_one, y0, y1): (y0, y1) for y0, y1 in jobs}
-        for fut in as_completed(futures):
-            y0, y1 = futures[fut]
-            try:
-                print(fut.result(), flush=True)
-            except Exception as exc:
-                print(f"[FAIL] {y0}-{y1}: {type(exc).__name__}: {exc}", flush=True)
+    if workers <= 1:
+        # Sequential path, with an optional cap on newly fetched chunks per run
+        # so the job can be driven in bounded batches from a foreground shell.
+        done = 0
+        for y0, y1 in jobs:
+            existed = (CHUNKS / f"glofas_kratie_{y0}_{y1}.nc").exists()
+            print(_fetch_one(y0, y1), flush=True)
+            if not existed:
+                done += 1
+                if max_new and done >= max_new and (y0, y1) != jobs[-1]:
+                    print(f"[stop] batch limit reached ({done} new chunks)", flush=True)
+                    break
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {pool.submit(_fetch_one, y0, y1): (y0, y1) for y0, y1 in jobs}
+            for fut in as_completed(futures):
+                y0, y1 = futures[fut]
+                try:
+                    print(fut.result(), flush=True)
+                except Exception as exc:
+                    print(f"[FAIL] {y0}-{y1}: {type(exc).__name__}: {exc}", flush=True)
 
     parts = sorted(CHUNKS.glob("glofas_kratie_*.nc"))
     if not parts:
         raise SystemExit("no chunk files were downloaded")
+
+    expected = len(jobs)
+    if len(parts) < expected:
+        print(f"\n[incomplete] {len(parts)}/{expected} chunks on disk; run again to resume")
+        raise SystemExit(2)
 
     merged = xr.open_mfdataset(parts, combine="by_coords")
     merged_path = RAW / "glofas_kratie_daily.nc"
@@ -183,7 +203,9 @@ def main() -> None:
     ap.add_argument("--start-year", type=int, default=1979)
     ap.add_argument("--end-year", type=int, default=2025)
     ap.add_argument("--chunk-years", type=int, default=1)
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--max-chunks", type=int, default=None,
+                    help="stop after this many newly downloaded chunks")
     args = ap.parse_args()
 
     RAW.mkdir(parents=True, exist_ok=True)
@@ -192,7 +214,9 @@ def main() -> None:
 
     if not nc_path.exists():
         print(f"requesting {DATASET} {args.start_year}-{args.end_year}, area {AREA}")
-        nc_path = download_all(args.start_year, args.end_year, args.chunk_years, args.workers)
+        nc_path = download_all(
+            args.start_year, args.end_year, args.chunk_years, args.workers, args.max_chunks
+        )
     else:
         print(f"reusing existing download: {nc_path}")
 
