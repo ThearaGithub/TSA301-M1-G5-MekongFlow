@@ -20,6 +20,8 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+# Office lock files (~$name.pptx) created while a file is open
+~$*
 
 # Outputs
 figures/*.png
