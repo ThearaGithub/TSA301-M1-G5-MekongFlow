@@ -24,3 +24,10 @@ Thumbs.db
 # Outputs
 figures/*.png
 !figures/
+# Key figures embedded in the README
+!figures/fig_01_series.png
+!figures/fig_03_seasonality.png
+!figures/fig_06_holdout_forecast.png
+!figures/fig_07_backtest.png
+!figures/fig_08_residual_diagnostics.png
+!figures/fig_09_forecast_2026.png

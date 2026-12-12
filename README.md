@@ -36,10 +36,25 @@ irrigation/fisheries planning along the Mekong and the Tonle Sap flood pulse.
 | Source | Content | Access |
 |---|---|---|
 | GloFAS (Copernicus EMS) — [dataset page](https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical) | Daily gridded river discharge, 0.05 deg, 1979 to near real time | Free, registration + CDS API |
+| Open-Meteo Flood API (interim preview) | Daily GloFAS v4 discharge at 12.525 N, 105.925 E, 1997–2025 | Free, no account |
 | MRC Data Portal — [portal](https://portal.mrcmekong.org) | Observed daily discharge, Kratie station 014901, 1924 to present | Paid request (USD 2.50), used as validation if obtained |
 
-GloFAS grid cell nearest Kratie: about 12.48 N, 106.02 E. Daily discharge is
-aggregated to monthly means to match the forecast frequency.
+**Which cell is actually used.** The registered official extraction targets the
+main-channel cell at **12.475–12.525 N, 106.025–106.050 E** (Copernicus
+`cems-glofas-historical`, 1979–present). The interim series used for the current
+notebooks is an Open-Meteo read of the same GloFAS v4 field at a **neighbouring
+main-channel cell, 12.525 N, 105.925 E**, covering **1997–2025**. The API returns
+nulls before 1997, so the preview starts in 1997. When
+`data/processed/glofas_kratie_monthly.csv` exists, it supersedes the preview and
+the notebooks re-run unchanged.
+
+Daily discharge is aggregated to monthly means to match the forecast frequency.
+The aggregation was checked against the raw daily series: 348 complete months,
+no gaps or duplicates, and the monthly means match the daily calculation to
+better than 1e-9 m³/s. Low-flow magnitudes in the preview are lower than gauged
+Kratie dry-season flows (302 m³/s in 2024 versus a normal dry-season flow above
+1,000 m³/s), so absolute dry-season values are treated as modelled, not gauged;
+the seasonal shape and year-to-year ordering are what the project uses.
 
 Alternative topic (registered with the lecturer, not the main analysis):
 forecasting monthly Tonle Sap Lake water level from satellite altimetry
@@ -77,6 +92,28 @@ against seasonal naive and a random walk, and evaluates them on a
 lowest backtest MAE (3,248 m³/s vs 3,811 for seasonal naive); the
 residual Ljung-Box test does not reject white noise at lags 12, 24
 or 36. The 2026 forecast and its limitations are in the notebook.
+
+## Figures
+
+**Monthly discharge at Kratie, 1997–2025**
+
+![Monthly discharge at Kratie](figures/fig_01_series.png)
+
+**Seasonal cycle and monthly spread**
+
+![Seasonal cycle and monthly spread](figures/fig_03_seasonality.png)
+
+**CP2 evaluation**
+
+![24-month holdout forecast](figures/fig_06_holdout_forecast.png)
+
+![Rolling-origin backtest](figures/fig_07_backtest.png)
+
+![Residual diagnostics](figures/fig_08_residual_diagnostics.png)
+
+**2026 forecast**
+
+![2026 forecast](figures/fig_09_forecast_2026.png)
 
 ## Acknowledgements
 

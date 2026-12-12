@@ -24,8 +24,12 @@ import pandas as pd
 
 # Main Mekong channel just upstream of Kratie. This matters: the cell nearest
 # Kratie TOWN (12.48N, 106.02E) is a small tributary carrying only ~4 m3/s, while
-# the real channel cell (~7 km west) carries 2,000-22,000 m3/s. Always verify the
-# grid cell is on the main stem before trusting a GloFAS extraction.
+# the main-channel cell (~7 km west) carries 2,000-22,000 m3/s. The API snaps
+# this request to the grid cell centred at 12.525 N, 105.925 E.
+#
+# This is a NEIGHBOURING main-channel cell, not the official Copernicus cell
+# (12.475-12.525 N, 106.025-106.050 E) used by fetch_glofas.py. Always verify
+# the grid cell is on the main stem before trusting a GloFAS extraction.
 LATITUDE = 12.50
 LONGITUDE = 105.95
 START = "1984-01-01"

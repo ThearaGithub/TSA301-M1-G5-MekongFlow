@@ -47,12 +47,14 @@ import cdsapi
 import pandas as pd
 import xarray as xr
 
-# Single GloFAS cell on the main Mekong channel at Kratie.
+# Official GloFAS cell on the main Mekong channel at Kratie.
 #
-# Coordinates in the NetCDF are cell CORNERS, not centres, and the river runs
-# east of the town label: a 6x6 cell probe for 2019-09-01 put the main stem at
-# lon 106.025 (lat 12.475-12.625, ~51,000 m3/s), while cells to the west carried
-# only a few m3/s. Verify a cell this way before trusting a long extraction.
+# The 1979 chunk downloaded with this area carries 1,037-63,110 m3/s and the
+# two latitude cells (12.525 and 12.475 N) are nearly identical (mean about
+# 13,660 m3/s), confirming that the box stays on the main stem. The area is a
+# small box around the official grid cell (12.475-12.525 N, 106.025-106.050 E);
+# averaging the two latitude cells is harmless because they carry essentially
+# the same flow. Verify a cell this way before trusting a long extraction.
 # Kept to one cell because the Data Store caps request cost at cells x timesteps.
 AREA = [12.525, 106.025, 12.475, 106.050]  # N, W, S, E (numbers, not strings)
 VARIABLE = "average_river_discharge_in_the_last_24_hours"
