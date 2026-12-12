@@ -77,6 +77,7 @@ data/processed/  cleaned monthly series
 notebooks/       analysis notebooks
 src/             reusable scripts
 figures/         exported plots used in the report
+presentation/    final slides, speaker script, PDF copies
 ```
 
 ## Progress
@@ -85,6 +86,7 @@ figures/         exported plots used in the report
 |---|---|---|
 | CP1 — problem and data suitability | Complete | `notebooks/01_eda_kratie.ipynb` |
 | CP2 — baselines and models | Complete | `notebooks/02_models_kratie.ipynb` |
+| Final presentation | Ready | `presentation/` |
 
 CP2 fits SARIMA(1,0,0)(0,1,2)₁₂ and ETS(A,N,A), benchmarks both
 against seasonal naive and a random walk, and evaluates them on a
@@ -92,6 +94,24 @@ against seasonal naive and a random walk, and evaluates them on a
 lowest backtest MAE (3,248 m³/s vs 3,811 for seasonal naive); the
 residual Ljung-Box test does not reject white noise at lags 12, 24
 or 36. The 2026 forecast and its limitations are in the notebook.
+
+## Presentation
+
+| File | What it is |
+|---|---|
+| `presentation/TSA301-M1-G5-MekongFlow_Slides.pptx` | 16 slides + 3 appendix slides, 16:9, speaker notes on every slide |
+| `presentation/TSA301-M1-G5-MekongFlow_Slides.pdf` | PDF backup of the deck |
+| `presentation/Speaker_Script.md` | Full script, timing, Q&A preparation and numbers cheat sheet |
+| `presentation/Speaker_Script.docx` | Printable version of the script |
+
+Run of show: 12 minutes, four speakers, three minutes each.
+
+| Speaker | Slides | Section |
+|---|---|---|
+| Theara | 1–6 | Problem, data, what the series says |
+| Udomvirak | 7–9 | Stationarity, SARIMA, ETS, evaluation design |
+| Youpheng | 10–12 | Holdout, 108-origin backtest, residuals |
+| Sela | 13–16 | 2026 forecast, decisions, limitations |
 
 ## Figures
 
