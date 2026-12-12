@@ -102,7 +102,7 @@ data/processed/  cleaned monthly series
 notebooks/       analysis notebooks
 src/             reusable scripts
 figures/         exported plots used in the report
-presentation/    final slides, speaker script, deck PDF backup
+presentation/    final slides and speaker script
 ```
 
 ## Progress
@@ -125,7 +125,6 @@ or 36. The 2026 forecast and its limitations are in the notebook.
 | File | What it is |
 |---|---|
 | `presentation/TSA301-M1-G5-MekongFlow_Slides.pptx` | 16 slides + 3 appendix slides, 16:9, speaker notes on every slide |
-| `presentation/TSA301-M1-G5-MekongFlow_Slides.pdf` | PDF backup of the deck |
 | `presentation/Speaker_Script.md` | Full script, timing, Q&A preparation, numbers cheat sheet, appendix lines |
 | `presentation/logos/` | RUPP, Faculty of Engineering and DSE logos used on the title slide |
 

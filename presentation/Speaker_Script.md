@@ -300,5 +300,5 @@ Answer in one or two sentences, then stop. Whoever owns the section answers; the
 - [ ] Each speaker says their first and last sentence from memory.
 - [ ] Clicker tested; know who advances which slide.
 - [ ] Swap-in plan: if someone is absent, the next speaker reads their notes; every section is written to be readable aloud.
-- [ ] PDF backup on a USB stick and in the group chat (`TSA301-M1-G5-MekongFlow_Slides.pdf`).
+- [ ] Deck copied to a USB stick and into the group chat (`TSA301-M1-G5-MekongFlow_Slides.pptx`).
 - [ ] Repository link ready to show if asked: `github.com/ThearaGithub/TSA301-M1-G5-MekongFlow`.
