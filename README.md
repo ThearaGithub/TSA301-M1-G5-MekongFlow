@@ -138,5 +138,19 @@ Run of show: 12 minutes, four speakers, three minutes each.
 
 ## Acknowledgements
 
-External data sources and any AI assistance used in this project are
-acknowledged here as required by the course instructions.
+**Data.** River discharge comes from the Copernicus Emergency Management
+Service GloFAS v4 reanalysis (`cems-glofas-historical`, DOI
+10.24381/cds.a4fdd6b9), developed by the Copernicus Emergency Management
+Service and the Joint Research Centre. The interim series used by the
+notebooks was accessed through the Open-Meteo Flood API, which serves the same
+GloFAS field. The MRC Data Portal is the intended source for observed Kratie
+discharge if access is granted.
+
+**Software.** Python, with pandas, NumPy, statsmodels, matplotlib and Jupyter;
+versions are pinned in `requirements.txt`.
+
+**AI assistance.** Generative AI tools were used to help write and debug the
+analysis code, and to draft and format this README, the explanatory text in the
+notebooks, and the presentation. Every number reported in this repository was
+recomputed from the data and checked by the group, which remains responsible
+for the analysis and its interpretation.
