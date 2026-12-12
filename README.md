@@ -64,6 +64,20 @@ src/             reusable scripts
 figures/         exported plots used in the report
 ```
 
+## Progress
+
+| Checkpoint | Status | Artifact |
+|---|---|---|
+| CP1 — problem and data suitability | Complete | `notebooks/01_eda_kratie.ipynb` |
+| CP2 — baselines and models | Complete | `notebooks/02_models_kratie.ipynb` |
+
+CP2 fits SARIMA(1,0,0)(0,1,2)₁₂ and ETS(A,N,A), benchmarks both
+against seasonal naive and a random walk, and evaluates them on a
+24-month holdout and a 108-origin rolling backtest. SARIMA has the
+lowest backtest MAE (3,248 m³/s vs 3,811 for seasonal naive); the
+residual Ljung-Box test does not reject white noise at lags 12, 24
+or 36. The 2026 forecast and its limitations are in the notebook.
+
 ## Acknowledgements
 
 External data sources and any AI assistance used in this project are
