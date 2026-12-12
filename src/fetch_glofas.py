@@ -40,19 +40,21 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import pathlib
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import cdsapi
 import pandas as pd
 import xarray as xr
 
-# Main Mekong channel just upstream of Kratie. The cell nearest Kratie TOWN
-# (12.48N, 106.02E) is a tributary carrying only a few m3/s, so the box is
-# deliberately centred slightly west.
-# Single GloFAS cell on the main channel (centre ~12.525N, 105.925E). Kept to one
-# cell because the Data Store's cost limit scales with cells x timesteps: a
-# 36-cell box caps out at well under a year of daily data.
-AREA = [12.55, 105.90, 12.50, 105.95]  # N, W, S, E (numbers, not strings)
+# Single GloFAS cell on the main Mekong channel at Kratie.
+#
+# Coordinates in the NetCDF are cell CORNERS, not centres, and the river runs
+# east of the town label: a 6x6 cell probe for 2019-09-01 put the main stem at
+# lon 106.025 (lat 12.475-12.625, ~51,000 m3/s), while cells to the west carried
+# only a few m3/s. Verify a cell this way before trusting a long extraction.
+# Kept to one cell because the Data Store caps request cost at cells x timesteps.
+AREA = [12.525, 106.025, 12.475, 106.050]  # N, W, S, E (numbers, not strings)
 VARIABLE = "average_river_discharge_in_the_last_24_hours"
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -87,14 +89,25 @@ def retrieve_chunk(client: cdsapi.Client, years: list[str], target: pathlib.Path
         result.download(str(target))
 
 
-def _fetch_one(y0: int, y1: int) -> str:
-    """Download one chunk in its own client, so chunks can run concurrently."""
+def _fetch_one(y0: int, y1: int, attempts: int = 4) -> str:
+    """Download one chunk, retrying transient failures."""
     target = CHUNKS / f"glofas_kratie_{y0}_{y1}.nc"
     if target.exists() and target.stat().st_size > 0:
         return f"[skip] {y0}-{y1}"
-    print(f"[get ] {y0}-{y1}", flush=True)
-    retrieve_chunk(cdsapi.Client(quiet=True), [str(y) for y in range(y0, y1 + 1)], target)
-    return f"[done] {y0}-{y1}"
+
+    last: Exception | None = None
+    for attempt in range(1, attempts + 1):
+        print(f"[get ] {y0}-{y1} (attempt {attempt})", flush=True)
+        try:
+            retrieve_chunk(cdsapi.Client(quiet=True), [str(y) for y in range(y0, y1 + 1)], target)
+            return f"[done] {y0}-{y1}"
+        except Exception as exc:  # transient rejections and queue limits
+            last = exc
+            print(f"[retry] {y0}-{y1}: {type(exc).__name__} {str(exc).splitlines()[0][:80]}", flush=True)
+            if target.exists() and target.stat().st_size == 0:
+                target.unlink()
+            time.sleep(20 * attempt)
+    raise RuntimeError(f"{y0}-{y1} failed after {attempts} attempts: {last}")
 
 
 def download_all(start_year: int, end_year: int, chunk_years: int, workers: int) -> pathlib.Path:
@@ -126,12 +139,21 @@ def download_all(start_year: int, end_year: int, chunk_years: int, workers: int)
 
 def to_monthly(nc_path: pathlib.Path, out_csv: pathlib.Path) -> pd.DataFrame:
     ds = xr.open_dataset(nc_path)
-    var = VARIABLE if VARIABLE in ds else [v for v in ds.data_vars if "discharge" in v.lower()][0]
+    # Copernicus writes the discharge as `avg_dis` on a `valid_time` axis, not
+    # under the request's long variable name.
+    if VARIABLE in ds:
+        var = VARIABLE
+    elif "avg_dis" in ds:
+        var = "avg_dis"
+    else:
+        var = list(ds.data_vars)[0]
 
     # Collapse the ~7 km box to its mean cell; it stays on the main channel
     # rather than mixing in floodplain cells.
     field = ds[var]
-    spare = [d for d in field.dims if d not in ("time", "latitude", "longitude", "valid_time")]
+    if "time" not in field.dims and "valid_time" in field.dims:
+        field = field.rename({"valid_time": "time"})
+    spare = [d for d in field.dims if d not in ("time", "latitude", "longitude")]
     if spare:
         field = field.isel({d: 0 for d in spare}, drop=True)
     spatial = [d for d in field.dims if d in ("latitude", "longitude")]
