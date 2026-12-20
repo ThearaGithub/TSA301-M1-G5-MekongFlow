@@ -17,9 +17,19 @@ Record actual contributions throughout the project. Link to commits, issues, not
 |---|---|---|---|---|
 | 2026-12-11 | Khon Sotheara | Topic registered in the class sheet (approved 2026-12-17); repository created from the scaffold; data scripts for GloFAS Kratie extraction | Repository commits; registration sheet row G05 | Confirm teammate access |
 | 2026-12-12 | Khon Sotheara | Data checks, EDA notebook (plots, STL, ADF/KPSS, ACF/PACF), model notebook (SARIMA, ETS, seasonal-naive baseline, backtest, residuals, 2026 forecast), presentation draft | `notebooks/project/01_data_exploration.ipynb`; commit `94aea00` | Restructure to Scaffold v9 layout |
-| 2026-12-20 | Khon Sotheara | Project moved to Scaffold v9 layout (`docs/`, `results/`, `notebooks/project/`); proposal and data documentation completed; A3.1 notebook filled | This commit | Teammates review and confirm roles before 21 Dec |
-| 2026-12-20 | Khann Udomvirak | Proposal and registration approved by the lecturer (feedback recorded in `docs/project_proposal.md`) | Registration sheet approval column | Review A3.1 documents |
-| 2026-12-20 | Cheang Youpheng | Planned: review the validation protocol and backtest code before A3.2 submission | — | Confirm by 22 Dec |
-| 2026-12-20 | Chea Sela | Planned: review forecast interpretation, decision use and limitations | — | Confirm by 22 Dec |
+| 2026-12-20 | Khon Sotheara | Project moved to Scaffold v9 layout (`docs/`, `results/`, `notebooks/project/`); proposal and data documentation completed; A3.1 notebook filled | Tag `a3.1` | Teammates review and confirm roles |
+| 2026-12-20 | Khon Sotheara | Teammate GitHub usernames added to README and this log; three collaborator invitations sent with write access (`Khannudomvirak`, `Youpheng70`, `Zayn-Trippo`) | Commit `58fe8cc`; repository invitations list | Teammates accept invitations |
+| 2026-12-20 | Khann Udomvirak | Proposal and registration approved by the lecturer (feedback recorded in `docs/project_proposal.md`) | Registration sheet approval column | Review A3.1 and A3.2 documents |
+| 2026-12-20 | Khon Sotheara | Interim Open-Meteo series refreshed to 2026-12-20 (359 complete months to 2026-11); A3.2 notebooks completed and executed: preparation and split, seasonal-naive/random-walk baseline, ETS(A,N,A) and SARIMA(1,0,0)(0,1,2)₁₂, validation comparison | Commits `cb5dde0`; tag `a3.2`; `notebooks/project/02`–`04` | Teammates review baseline and model code |
+| 2026-12-20 | Khon Sotheara | A3.3 notebook completed and executed: aligned validation check, 108-origin backtest, residual diagnostics, frozen selection (`results/model_selection_freeze.md`), one held-out 2026 test on 11 complete months; `results/model_comparison.csv` written | Tag `a3.3`; `notebooks/project/05_model_evaluation.ipynb` | Teammates review evaluation evidence |
+| 2026-12-20 | Khon Sotheara | A4.1 outputs completed and executed: final fit on 359 complete months, 2027 forecast and 95% intervals, `results/forecasts.csv`, final figure; slides and speaker script updated with the 2026 test and 2027 forecast, `docs/presentation.pdf` exported | Tag `a4.1`; `notebooks/project/06_final_forecast.ipynb`; `presentation/` | Teammates rehearse their sections |
+| 2026-12-20 | Cheang Youpheng | Planned: review the validation protocol and backtest code before A3.2 submission | — | Confirm by 22 Dec; add your own row when done |
+| 2026-12-20 | Chea Sela | Planned: review forecast interpretation, decision use and limitations | — | Confirm by 22 Dec; add your own row when done |
 
-Every member must understand the full workflow and be ready for the individual defence. Teammates: add your own rows with the date, what you did, the commit or file that shows it, and the next step.
+Every member must understand the full workflow and be ready for the individual defence. Teammates: add your own rows with the date, what you did, the commit or file that shows it, and the next step. Do not add rows for work that was not done: the rubric checks your own verifiable contribution and your ability to explain the pipeline.
+
+## Pending team actions
+
+- [ ] Khannudomvirak, Youpheng70 and Zayn-Trippo accept the GitHub invitation.
+- [ ] Each teammate reviews their part of the workflow and adds a real contribution row with evidence.
+- [ ] If the class requires the lecturer as a repository collaborator, invite the lecturer's GitHub account (the repository is public).

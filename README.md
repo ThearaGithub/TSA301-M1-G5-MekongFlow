@@ -21,62 +21,82 @@ Final project for TSA301 Time Series Analysis, Module 1
 | Cheang Youpheng | Youpheng70 | Evaluation protocol, backtest and residual review; presentation: holdout and backtest |
 | Chea Sela | Zayn-Trippo | Forecast interpretation, decision use and limitations; presentation: forecast and decisions |
 
-Contribution log: [docs/team_contributions.md](docs/team_contributions.md).
+Contribution log: [docs/team_contributions.md](docs/team_contributions.md). All four accounts are invited as collaborators with write access (sent 2026-12-20). The log records only work that was actually done; each member adds their own evidence.
 
 ## Data and forecasting task
 
-- **Source, licence and access date:** Copernicus Emergency Management Service GloFAS v4.0 reanalysis (`cems-glofas-historical`, https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical, DOI 10.24381/cds.a4fdd6b9), free Copernicus licence with registration. Interim series accessed 2026-12-11 through the Open-Meteo Flood API, which serves the same GloFAS field. Observed validation source (pending access): MRC Data Portal, Kratie station 014901, https://portal.mrcmekong.org (paid request, USD 2.50).
+- **Source, licence and access date:** Copernicus Emergency Management Service GloFAS v4.0 reanalysis (`cems-glofas-historical`, https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical, DOI 10.24381/cds.a4fdd6b9), free Copernicus licence with registration. The series used here is an interim read of the same GloFAS v4 field through the Open-Meteo Flood API, accessed 2026-12-11 and refreshed 2026-12-20. Observed validation source (pending access): MRC Data Portal, Kratie station 014901, https://portal.mrcmekong.org (paid request, USD 2.50).
 - **Geographical coordinates:** the registered official extraction targets the main-channel cell at **12.475–12.525°N, 106.025–106.050°E** (1979–present). The interim series uses the neighbouring main-channel cell at **12.525°N, 105.925°E**, about 7 km west of Kratie town; the cell nearest the town centre (12.48°N, 106.02°E) is a small tributary carrying about 4 m³/s and is not used.
 - **Time index, units and frequency:** month-start index (`YYYY-MM-01`), discharge in m³/s, monthly means of daily values.
 - **Target variable:** monthly mean river discharge (m³/s).
 - **Forecast horizon (number of periods):** 12 months, one full monsoon cycle.
-- **Data quality and limitations:** 348 complete monthly values, 1997-01 to 2025-12 (29 seasonal cycles), no gaps or duplicate months; each monthly value equals the mean of its daily values (maximum absolute difference 1.46e-11 m³/s). Low-flow magnitudes are lower than gauged Kratie dry-season flows (302 m³/s in 2024 against a normal dry-season flow above 1,000 m³/s), so absolute dry-season values are treated as modelled, not gauged. Full record: [data/README.md](data/README.md).
+- **Data quality and limitations:** the refreshed daily record covers 1997-01-01 to 2026-12-20 (10,946 days, no nulls); the monthly series has 360 rows (1997-01 to 2026-12), with 359 complete months (1997-01 to 2026-11) because December 2026 is incomplete on the forecast date. Development sample for exploration and model selection: 348 months, 1997-01 to 2025-12 (29 seasonal cycles), no gaps or duplicate months. Each monthly value equals the mean of its daily values (exact to floating-point precision; maximum absolute difference below 1e-9 m³/s). Low-flow magnitudes are lower than gauged Kratie dry-season flows (302 m³/s in 2024 against a normal dry-season flow above 1,000 m³/s), so absolute dry-season values are treated as modelled, not gauged. Full record: [data/README.md](data/README.md).
 
 ### Provenance of the series used
 
-The registered official extraction targets the main-channel cell at 12.475–12.525°N, 106.025–106.050°E from Copernicus `cems-glofas-historical` (1979–present). The interim series used for the current notebooks is an Open-Meteo read of the same GloFAS v4 field at the neighbouring main-channel cell 12.525°N, 105.925°E, covering 1997-01 to 2025-12. The API returns nulls before 1997, so the preview starts in 1997. When `data/processed/glofas_kratie_monthly.csv` exists, it supersedes the preview and the notebooks re-run unchanged. Both notebooks print the file they read, so it is always clear whether the official or the interim series was used.
+The registered official extraction targets the main-channel cell at 12.475–12.525°N, 106.025–106.050°E from Copernicus `cems-glofas-historical` (1979–present). The interim series is an Open-Meteo read of the same GloFAS v4 field at the neighbouring main-channel cell 12.525°N, 105.925°E, covering 1997-01 onward. The API returns nulls before 1997, so the usable record starts in 1997. When `data/processed/glofas_kratie_monthly.csv` exists, it supersedes the interim file and the notebooks re-run unchanged. Every notebook prints the file it reads, so it is always clear whether the official or the interim series was used.
 
 Alternative topic (registered with the lecturer, not the main analysis): forecasting monthly Tonle Sap Lake water level from satellite altimetry ([DAHITI, lake 103](https://dahiti.dgfi.tum.de/en/103/)).
 
 ## Methodology
 
-1. **Exploratory analysis (notebook 01, training period only):** time plot, annual means and extremes, monthly climatology and distribution, STL decomposition, ADF/KPSS stationarity tests, ACF/PACF. Findings: seasonality dominates (seasonal strength 0.880, trend 0.055); no persistent trend; seasonal differencing needed.
-2. **Validation design and leakage safeguards:** chronological split — training 1997-01 to 2023-12 (324 months), validation 2024-01 to 2025-12 (24 months), final test 2026-01 to 2026-12 (12 months, held out). Orders and preprocessing use training data only; model selection uses validation only; the test actuals are used once after the selection is frozen.
-3. **Baseline:** seasonal naïve (lag 12), with a random walk as a secondary reference.
-4. **Candidate models:** simple exponential smoothing (taught starting method), ETS, and SARIMA(p,d,q)(P,1,Q)₁₂ with orders justified from ACF/PACF (D = 1, no forced trend).
-5. **Evaluation:** 24-month validation comparison, rolling-origin backtest (108 origins, 12-month horizon) with MAE, RMSE and MASE, residual diagnostics (Ljung-Box, Jarque-Bera), and held-out 2026 test evaluation once the selection is frozen.
-
-The scaffold notebooks are being completed in order — see [Repository layout](#repository-layout).
+1. **Exploratory analysis (notebook 01, training period 1997-01 to 2023-12 only):** time plot, annual means and extremes, monthly climatology and distribution, STL decomposition, ADF/KPSS stationarity tests, ACF/PACF. Findings: seasonality dominates (seasonal strength 0.880, trend strength 0.055); no persistent trend; seasonal differencing needed.
+2. **Data preparation and leakage safeguards (notebook 02):** chronological split — training 1997-01 to 2023-12 (324 months), validation 2024-01 to 2025-12 (24 months), final test 2026-01 to 2026-12 (12 months, held out). Notebooks 02–04 load no month after 2025-12. Preparation is minimal: no missing values, no duplicates, no imputation, no transformation, outliers kept.
+3. **Forecast protocol:** one fixed multi-step forecast from the origin (2023-12 for validation), using only data up to the origin; performance measured against the same information for every model.
+4. **Baseline (notebook 03):** seasonal naïve (lag 12), with a random walk as a secondary reference.
+5. **Candidate models (notebook 04):** ETS(A,N,A) and SARIMA(p,d,q)(P,1,Q)₁₂ with orders justified from ACF/PACF and training-only AICc (D = 1, no trend). Selected training orders: SARIMA(1,0,0)(0,1,2)₁₂ and ETS(A,N,A).
+6. **Validation and frozen test (notebook 05):** 24-month validation comparison, rolling-origin backtest (108 monthly origins 2016-01 to 2024-12, 12-month horizon, refit at every origin) with MAE, RMSE, MASE and bias, residual diagnostics (Ljung-Box, Jarque-Bera), then selection frozen in [results/model_selection_freeze.md](results/model_selection_freeze.md) and evaluated once on the held-out 2026 test using only complete months (2026-01 to 2026-11 on 2026-12-20; December excluded as incomplete).
+7. **Final forecast (notebook 06):** the frozen specification refitted on all 359 complete months to 2026-11 (origin 2026-11) and used to forecast the 12 calendar months of 2027 with 95 % intervals truncated at zero.
 
 ## Results
 
-Preliminary validation results (2024–2025 holdout and 108-origin rolling backtest) are in the working model notebook `notebooks/02_models_kratie.ipynb`. SARIMA(1,0,0)(0,1,2)₁₂ has the lowest validation and backtest MAE/RMSE; the residual Ljung-Box test does not reject white noise at lags 12, 24 or 36. The validation comparison table and held-out 2026 test results will be recorded in `results/model_comparison.csv` and `notebooks/project/05_model_evaluation.ipynb` for A3.3.
+All models are scored on identical origins, target months and units (m³/s) under one protocol; metrics are in `results/model_comparison.csv`.
+
+| Model | Validation MAE / RMSE (2024–2025) | Backtest MAE / RMSE (108 origins) | Held-out test MAE / RMSE (2026-01 to 2026-11) |
+|---|---|---|---|
+| SARIMA(1,0,0)(0,1,2)₁₂ | **2,352 / 3,506** | **3,247 / 5,264** | **3,712 / 5,084** |
+| ETS(A,N,A) | 2,762 / 3,908 | 3,738 / 5,528 | 5,024 / 5,451 |
+| Seasonal naïve (lag 12) | 2,910 / 4,342 | 3,811 / 6,399 | 4,890 / 6,733 |
+| Random walk | 11,234 / 15,983 | 12,939 / 17,295 | 10,587 / 16,413 |
+
+- **SARIMA is the best of the four models in every evaluation.** Against the seasonal-naïve baseline it lowers MAE by 19 % on validation, 15 % over the 108-origin backtest, and 24 % on the held-out 2026 test.
+- **Residual checks (training fit):** Ljung-Box p = 0.884 (lag 12), 0.227 (24), 0.430 (36): no evidence of remaining linear autocorrelation. Jarque-Bera rejects normality (p ≈ 4e-70); residuals are right-skewed (0.83) with excess kurtosis 4.67, so Gaussian 95 % intervals are a minimum uncertainty band.
+- **Held-out 2026 test was harder than validation.** Test MASE is 1.15 for SARIMA (validation 0.72). The ranking held, but 2026 had a very strong flood peak (August 39,394 and September 41,094 m³/s against SARIMA forecasts of 29,625 and 33,517): the model under-predicted the peak and over-predicted the falling months (bias −521 m³/s). The September 95 % interval (24,894–42,140) did cover the observed 41,094. No setting was changed after seeing the test values; the freeze is recorded in `results/model_selection_freeze.md` and was committed before the 2026 values were added.
 
 ## Final forecast and decision support
 
-The current 12-month forecast covers January–December 2026, refit on all observations to 2025-12. It predicts a near-climatological year with a September peak near the historical September mean and a March trough near the historical March mean. The decision-relevant feature is the width of the 95 % interval (for September, roughly 24,900–42,100 m³/s), which covers both a moderate and a strong flood season. Intervals are truncated at zero (negative discharge is impossible) and should be read as a minimum uncertainty band because residuals are fat-tailed. After the frozen 2026 test evaluation, the final portfolio forecast will target 2027 using observations through 2026.
+The final forecast covers **January–December 2027**, from the frozen SARIMA(1,0,0)(0,1,2)₁₂ refitted on all 359 complete months (1997-01 to 2026-11, origin 2026-11). December 2026 is incomplete on the forecast date, so the 2027 months are forecast steps 2–13 from the origin. Values and 95 % intervals are in `results/forecasts.csv`; the figure is `results/figures/fig_10_final_forecast_2027.png`.
+
+- **Peak:** September 2027 at 35,337 m³/s (95 % interval 24,507–46,167), against a 1997–2025 September mean of 32,877 m³/s; August 2027 is 31,656 m³/s (20,826–42,486).
+- **Trough:** March 2027 at 744 m³/s (95 % interval 0–11,560), against a March mean of 1,116 m³/s.
+- **Reading it as a planner:** the model predicts a near-normal year close to the long-run seasonal cycle. The decision-relevant input is the width of the band: the September interval spans about 21,700 m³/s and covers both a moderate and a strong flood season, and the upper bound (about 46,000 m³/s) is the prudent planning ceiling for flood preparedness. The band is truncated at zero because negative discharge is impossible, and it should be read as a minimum width because residuals are fat-tailed.
+- **Before 4 January 2027:** when December 2026 is complete, run `python src/preview_glofas_openmeteo.py` and re-run `notebooks/project/06_final_forecast.ipynb`; the origin moves to 2026-12 and the 2027 numbers refresh slightly. No model setting changes.
 
 ## Repository layout
 
 ```
 README.md | requirements.txt | .gitignore
-data/README.md, raw/, processed/
+data/README.md, raw/, processed/            (raw and processed data are ignored by Git)
 notebooks/project/
-  01_data_exploration.ipynb      A3.1 (complete)
-  02_data_preparation.ipynb      A3.2
-  03_baseline_forecasting.ipynb  A3.2
-  04_model_implementation.ipynb  A3.2
-  05_model_evaluation.ipynb      A3.3
-  06_final_forecast.ipynb        A4.1 / A4.2
-notebooks/02_models_kratie.ipynb working draft of the models (being folded into 02–06)
+  01_data_exploration.ipynb      A3.1: audit, plot, STL, stationarity, ACF/PACF
+  02_data_preparation.ipynb      A3.2: audit, split, preparation rules
+  03_baseline_forecasting.ipynb  A3.2: protocol, seasonal naive, random walk
+  04_model_implementation.ipynb  A3.2: ETS and SARIMA, validation comparison
+  05_model_evaluation.ipynb      A3.3: backtest, residuals, freeze, 2026 test
+  06_final_forecast.ipynb        A4.1: final fit, 2027 forecast, verification
+notebooks/02_models_kratie.ipynb earlier working draft, kept for the audit trail
 results/
-  README.md, figures/, model_comparison.csv, forecasts.csv
+  README.md
+  model_comparison.csv           one row per model: validation, backtest and test metrics
+  forecasts.csv                  2027-01 to 2027-12 forecasts with 95% bounds
+  model_selection_freeze.md      frozen selection and evaluation protocol
+  figures/                       labelled plots (see Figures)
 docs/
   project_proposal.md, team_contributions.md, presentation_outline.md,
   assessment_rubrics.md, checkpoint_checklist.md, getting_started.md,
-  scaffold_workflow.md, resources.md
-presentation/  slides and speaker script (final slides to be saved as docs/presentation.pdf)
-src/           data retrieval scripts
+  scaffold_workflow.md, resources.md, presentation.pdf
+presentation/  slides (.pptx), speaker script (.md) and logos
+src/           data retrieval scripts (preview_glofas_openmeteo.py, fetch_glofas.py)
 ```
 
 ## Repository setup and reproduction
@@ -93,7 +113,7 @@ python src/preview_glofas_openmeteo.py
 python src/fetch_glofas.py
 ```
 
-3. Run `jupyter notebook` and complete/run the notebooks in `notebooks/project/` in order (`01` to `06`). Working draft: `notebooks/02_models_kratie.ipynb`.
+3. Run `jupyter notebook` and run `notebooks/project/01` to `06` in order from the repository root. Each notebook finds the root itself, prints the source file and asserts its alignment checks. Notebook 05 takes about 3 minutes because of the 108-origin backtest. Notebook 02 writes `data/processed/model_train.csv` and `model_validation.csv` for 03–04; notebook 05 writes `results/model_comparison.csv`; notebook 06 writes `results/forecasts.csv` and confirms the required outputs exist.
 4. Recorded environment: Python 3.14, pandas 3.1.2, NumPy, statsmodels 0.15.0, scipy, matplotlib, Jupyter/nbconvert 7.18.0; packages listed in `requirements.txt`. Data retrieval and file names are documented in [data/README.md](data/README.md).
 
 ## Progress
@@ -101,48 +121,55 @@ python src/fetch_glofas.py
 | Checkpoint | Due | Status | Artifact |
 |---|---|---|---|
 | Topic registration | 17 Dec 2026 | Approved | Registration sheet row G05; [docs/project_proposal.md](docs/project_proposal.md) |
-| A3.1 Problem and data suitability | 21 Dec 2026 | Ready for team review | `notebooks/project/01_data_exploration.ipynb`, proposal, data README, contribution log |
-| A3.2 Baseline and models | 25 Dec 2026 | In progress | draft in `notebooks/02_models_kratie.ipynb`; to be split into notebooks 02–04 |
-| A3.3 Validation and evaluation | 30 Dec 2026 | Planned | notebook 05, `results/model_comparison.csv` |
-| A4.1 Final portfolio | 4 Jan 2027 | Planned | notebook 06, `results/forecasts.csv`, `docs/presentation.pdf` |
-| A4.2 Individual defence | 4 Jan 2027 | Preparation | every member ready |
+| A3.1 Problem and data suitability | 21 Dec 2026 | Submitted state (tag `a3.1`) | `notebooks/project/01_data_exploration.ipynb`, proposal, data README, contribution log |
+| A3.2 Baseline and models | 25 Dec 2026 | Complete (tag `a3.2`) | `notebooks/project/02`–`04`, `results/figures/fig_05_baseline_validation.png`, `fig_06_holdout_forecast.png` |
+| A3.3 Validation and evaluation | 30 Dec 2026 | Complete (tag `a3.3`) | `notebooks/project/05_model_evaluation.ipynb`, `results/model_comparison.csv`, `results/model_selection_freeze.md` |
+| A4.1 Final portfolio | 4 Jan 2027 | Complete (tag `a4.1`) | `notebooks/project/06_final_forecast.ipynb`, `results/forecasts.csv`, `docs/presentation.pdf` |
+| A4.2 Individual defence | 4 Jan 2027 | Preparation | each member must be ready; contribution evidence in `docs/team_contributions.md` |
+
+Open team items (must be closed before submission): each teammate accepts the GitHub invitation; each teammate records their real contribution and review evidence in `docs/team_contributions.md`; lecturer access via the public link (or invite the lecturer's GitHub account if the class requires it); official Copernicus extraction replaces the interim series when CDS credentials are available.
 
 ## Presentation
 
 | File | What it is |
 |---|---|
-| `presentation/TSA301-M1-G5-MekongFlow_Slides.pptx` | 16 slides + 3 appendix slides, 16:9, speaker notes on every slide |
+| `presentation/TSA301-M1-G5-MekongFlow_Slides.pptx` | 16 slides + 3 appendix slides, 16:9, speaker notes on every slide (updated 2026-12-20 with the 2026 test and 2027 forecast) |
 | `presentation/Speaker_Script.md` | Full script, timing, Q&A preparation, numbers cheat sheet, appendix lines |
+| `docs/presentation.pdf` | PDF export of the 19 slides, generated from the current deck |
 | `presentation/logos/` | RUPP, Faculty of Engineering and DSE logos used on the title slide |
 
-Run of show: 12 minutes, four speakers, three minutes each (Theara 1–6, Udomvirak 7–9, Youpheng 10–12, Sela 13–16). Final slides must also be saved as `docs/presentation.pdf`.
+Run of show: 12 minutes, four speakers, three minutes each (Theara 1–6, Udomvirak 7–9, Youpheng 10–12, Sela 13–16).
 
 ## Figures
 
-**Monthly discharge at Kratie, training period 1997–2023**
+**Exploration (training period 1997–2023, notebook 01)**
 
-![Monthly discharge at Kratie](results/figures/fig_01_series_train.png)
+![Monthly discharge at Kratie, training period](results/figures/fig_01_series_train.png)
 
-**Seasonal cycle and monthly spread (training)**
+![Seasonal cycle and monthly spread, training period](results/figures/fig_03_seasonality_train.png)
 
-![Seasonal cycle and monthly spread](results/figures/fig_03_seasonality_train.png)
+**Baseline and models (notebooks 03–04, validation 2024–2025)**
 
-**Preliminary model evaluation (draft notebook)**
+![Baseline validation forecasts](results/figures/fig_05_baseline_validation.png)
 
-![24-month holdout forecast](results/figures/fig_06_holdout_forecast.png)
+![24-month validation forecasts](results/figures/fig_06_holdout_forecast.png)
+
+**Evaluation (notebook 05)**
 
 ![Rolling-origin backtest](results/figures/fig_07_backtest.png)
 
 ![Residual diagnostics](results/figures/fig_08_residual_diagnostics.png)
 
-**2026 forecast**
+![Held-out 2026 test](results/figures/fig_11_test_2026.png)
 
-![2026 forecast](results/figures/fig_09_forecast_2026.png)
+**Final forecast (notebook 06)**
+
+![2027 forecast](results/figures/fig_10_final_forecast_2027.png)
 
 ## References and AI use
 
 **Data.** River discharge comes from the Copernicus Emergency Management Service GloFAS v4 reanalysis (`cems-glofas-historical`, DOI 10.24381/cds.a4fdd6b9), developed by the Copernicus Emergency Management Service and the Joint Research Centre. The interim series was accessed through the Open-Meteo Flood API, which serves the same GloFAS field. The MRC Data Portal is the intended source for observed Kratie discharge if access is granted.
 
-**Software.** Python, with pandas, NumPy, statsmodels, matplotlib and Jupyter; versions are pinned in `requirements.txt`.
+**Software.** Python, with pandas, NumPy, statsmodels, scipy, matplotlib and Jupyter; versions are pinned in `requirements.txt`.
 
 **AI assistance.** Generative AI tools were used to help write and debug the analysis code, and to draft and format this README, the explanatory text in the notebooks, and the presentation. Every number reported in this repository was recomputed from the data and checked by the group, which remains responsible for the analysis and its interpretation.
