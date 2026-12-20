@@ -16,10 +16,10 @@ Final project for TSA301 Time Series Analysis, Module 1
 
 | Name | GitHub username | Primary responsibility |
 |---|---|---|
-| Khann Udomvirak | _to add_ | Team leader; registration, proposal and model-selection review; presentation: stationarity and models |
+| Khann Udomvirak | Khannudomvirak | Team leader; registration, proposal and model-selection review; presentation: stationarity and models |
 | Khon Sotheara | ThearaGithub | Data retrieval and checks, EDA, modelling notebooks, README |
-| Cheang Youpheng | _to add_ | Evaluation protocol, backtest and residual review; presentation: holdout and backtest |
-| Chea Sela | _to add_ | Forecast interpretation, decision use and limitations; presentation: forecast and decisions |
+| Cheang Youpheng | Youpheng70 | Evaluation protocol, backtest and residual review; presentation: holdout and backtest |
+| Chea Sela | Zayn-Trippo | Forecast interpretation, decision use and limitations; presentation: forecast and decisions |
 
 Contribution log: [docs/team_contributions.md](docs/team_contributions.md).
 

@@ -4,12 +4,12 @@ Record actual contributions throughout the project. Link to commits, issues, not
 
 ## Roles (agreed 11 Dec 2026)
 
-| Member | Role | Responsibility |
-|---|---|---|
-| Khann Udomvirak | Team leader | Topic registration, proposal review, model selection review, presentation section on stationarity and models, communication with the lecturer |
-| Khon Sotheara | Data and pipeline | Repository setup, data retrieval and checks, EDA notebook, modelling notebooks, results, README |
-| Cheang Youpheng | Evaluation | Validation protocol review, backtest and residual evaluation, presentation section on holdout and backtest |
-| Chea Sela | Interpretation | Final forecast interpretation, decision use and limitations, presentation section on forecast and decisions |
+| Member | GitHub | Role | Responsibility |
+|---|---|---|---|
+| Khann Udomvirak | Khannudomvirak | Team leader | Topic registration, proposal review, model selection review, presentation section on stationarity and models, communication with the lecturer |
+| Khon Sotheara | ThearaGithub | Data and pipeline | Repository setup, data retrieval and checks, EDA notebook, modelling notebooks, results, README |
+| Cheang Youpheng | Youpheng70 | Evaluation | Validation protocol review, backtest and residual evaluation, presentation section on holdout and backtest |
+| Chea Sela | Zayn-Trippo | Interpretation | Final forecast interpretation, decision use and limitations, presentation section on forecast and decisions |
 
 ## Contribution log
 
