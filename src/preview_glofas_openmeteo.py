@@ -15,6 +15,7 @@ data/processed/kratie_glofas_monthly.csv      monthly mean discharge
 
 from __future__ import annotations
 
+from datetime import date
 import json
 import pathlib
 import urllib.parse
@@ -33,7 +34,8 @@ import pandas as pd
 LATITUDE = 12.50
 LONGITUDE = 105.95
 START = "1984-01-01"
-END = "2025-12-31"
+# Run to the current date so the series includes the latest complete months.
+END = date.today().isoformat()
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
