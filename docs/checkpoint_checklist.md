@@ -15,7 +15,7 @@ Work in `notebooks/project/01_data_exploration.ipynb`.
 - [x] Reserve final test dates before target-pattern exploration for model selection; use training data for modelling EDA
 - [x] Initial time plot with labelled axes/units and interpretation; suitable dataset justification
 - [x] GitHub README, proposal, team roles, contribution log and data documentation
-- Open: teammates accept invites and confirm their review rows; lecturer access via the public link (or invite the lecturer's account if required).
+- Open: Khannudomvirak and Zayn-Trippo accept invites and confirm their review rows; Youpheng70 accepted on 2026-12-21. Lecturer access via the public link (or invite the lecturer's account if required).
 
 ## A3.2 — Due 25 Dec (5%)
 Complete project notebooks 02–04.
