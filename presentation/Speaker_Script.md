@@ -145,7 +145,7 @@
 
 > Thank you.
 >
-> Start with the holdout: 2024 and 2025, years the models never saw. SARIMA has the lowest MAE at 2,352 cubic metres per second. ETS is next at 2,756. Seasonal naive is 2,910. And a random walk is hopeless at 11,237, which is a useful reminder of why we need a model at all.
+> Start with the holdout: 2024 and 2025, years the models never saw. SARIMA has the lowest MAE at 2,352 cubic metres per second. ETS is next at 2,756. Seasonal naive is 2,911. And a random walk is hopeless at 11,237, which is a useful reminder of why we need a model at all.
 >
 > SARIMA is 19 percent better than seasonal naive. The plot shows why: 2024 was a low-flow year, 2025 recovered, and SARIMA tracks the shape of both.
 >
@@ -157,7 +157,7 @@
 
 > One holdout is one draw, so we backtested. 108 origins, twelve months ahead from each, refitting at every origin.
 >
-> The ranking is the same and the gaps are wider. SARIMA 3,253. ETS 3,749. Seasonal naive 3,811. Random walk 12,946. SARIMA beats seasonal naive by about 15 percent, now averaged over 5,184 errors rather than 24.
+> The ranking is the same and the gaps are wider. SARIMA 3,253. ETS 3,749. Seasonal naive 3,813. Random walk 12,946. SARIMA beats seasonal naive by about 15 percent, now averaged over 5,184 errors rather than 24.
 >
 > The right-hand panel is the interesting part. SARIMA is flat across all twelve horizons. ETS degrades as the horizon grows and is actually worse than seasonal naive by month four. So the choice is not close, and it is not an artefact of one year.
 >
@@ -204,7 +204,7 @@
 >
 > For dam and reservoir operators: the release window is June to October, and the forecast stays close to the long-run seasonal cycle. Nothing argues for an unusually wet or dry season. A normal operating rule is defensible.
 >
-> For irrigation and fisheries: March is the binding constraint. A trough near 750 cubic metres per second, with a 95 percent band from 0 to 11,600, is the planning figure.
+> For irrigation and fisheries: March is the binding constraint. A trough near 740 cubic metres per second, with a 95 percent band from 0 to 11,600, is the planning figure.
 >
 > And note what we are not predicting. The model reproduces the shape of a normal year. It does not tell you the flood will arrive early, and it has no view on an extreme.
 
@@ -300,7 +300,7 @@ Answer in one or two sentences, then stop. Whoever owns the section answers; the
 | SARIMA order | (1,0,0)(0,1,2)₁₂, no trend, training AICc 6064.8 |
 | SARIMA coefficients (training fit) | AR1 0.496; SMA12 −0.779; SMA24 −0.127 |
 | ETS | (A,N,A), α = 0.182, γ = 0, training AICc 5402.9 |
-| Holdout MAE | SARIMA 2,352 · ETS 2,756 · naive 2,910 · RW 11,237 |
+| Holdout MAE | SARIMA 2,352 · ETS 2,756 · naive 2,911 · RW 11,237 |
 | Holdout RMSE | 3,506 · 3,904 · 4,341 · 15,986 |
 | Holdout MASE | 0.72 · 0.84 · 0.89 · 3.42 |
 | Backtest MAE (108 origins) | SARIMA 3,253 · ETS 3,749 · naive 3,813 · RW 12,946 |
