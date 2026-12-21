@@ -4,7 +4,6 @@
 
 - TSA301 group project forecasting monthly Mekong discharge at Kratie with SARIMA. Canonical executable code is only `src/fetch_glofas_openmeteo.py` and `notebooks/project/01`–`06`; there is no package, test suite, linter, or CI.
 - Ignore the top-level `figures/` directory (placeholder `.gitkeep` only); the real figures are in `results/figures/`.
-- `agent.md` (lowercase) is intentionally empty; leave it empty.
 - Notebooks find the repo root by walking up for `requirements.txt` and `notebooks/`; run Jupyter and shell commands from the repo root.
 - Only the Open-Meteo GloFAS v4 retrieval and notebooks `01`–`06` are canonical. Earlier draft/Copernicus extraction material was removed; do not reintroduce it.
 
