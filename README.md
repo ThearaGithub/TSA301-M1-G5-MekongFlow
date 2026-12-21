@@ -70,7 +70,7 @@ The final forecast covers **January–December 2027**, from the frozen SARIMA(1,
 - **Peak:** September 2027 at 35,337 m³/s (95 % interval 24,507–46,167), against a 1997–2025 September mean of 32,877 m³/s; August 2027 is 31,656 m³/s (20,826–42,486).
 - **Trough:** March 2027 at 744 m³/s (95 % interval 0–11,560), against a March mean of 1,116 m³/s.
 - **Reading it as a planner:** the model predicts a near-normal year close to the long-run seasonal cycle. The decision-relevant input is the width of the band: the September interval spans about 21,700 m³/s and covers both a moderate and a strong flood season, and the upper bound (about 46,000 m³/s) is the prudent planning ceiling for flood preparedness. The band is truncated at zero because negative discharge is impossible, and it should be read as a minimum width because residuals are fat-tailed.
-- **Before 4 January 2027:** when December 2026 is complete, run `python src/preview_glofas_openmeteo.py` and re-run `notebooks/project/06_final_forecast.ipynb`; the origin moves to 2026-12 and the 2027 numbers refresh slightly. No model setting changes.
+- **Before 4 January 2027:** when December 2026 is complete, run `python src/preview_glofas_openmeteo.py`, update the hardcoded 2026-11 origin and date assertions in `notebooks/project/06_final_forecast.ipynb`, and re-run it; the origin moves to 2026-12 and the 2027 numbers refresh slightly. No model setting changes.
 
 ## Repository layout
 
