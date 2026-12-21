@@ -82,7 +82,7 @@ The final forecast covers **January–December 2027**, from the frozen SARIMA(1,
 
 ```
 README.md | requirements.txt | .gitignore
-data/README.md, raw/, processed/            (raw JSON and monthly CSV committed; intermediates ignored)
+data/README.md, raw/, processed/            (raw JSON, monthly CSV and all intermediate outputs committed)
 notebooks/project/
   01_data_exploration.ipynb      A3.1: audit, plot, STL, stationarity, ACF/PACF
   02_data_preparation.ipynb      A3.2: audit, split, preparation rules

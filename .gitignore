@@ -1,10 +1,7 @@
-# Data: commit the raw API response and the final monthly series; intermediates are regenerated
+# Data: commit the raw API response and all processed outputs for inspection
 data/raw/*
 !data/raw/.gitkeep
 !data/raw/kratie_glofas_daily_openmeteo.json
-data/processed/*
-!data/processed/.gitkeep
-!data/processed/kratie_glofas_monthly.csv
 *.nc
 *.grib
 *.grib2

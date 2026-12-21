@@ -1,0 +1,23 @@
+{
+  "source_file": "kratie_glofas_monthly.csv",
+  "unit": "m3/s",
+  "frequency": "monthly mean, month-start index",
+  "train": {
+    "start": "1997-01-01",
+    "end": "2023-12-01",
+    "n": 324
+  },
+  "validation": {
+    "start": "2024-01-01",
+    "end": "2025-12-01",
+    "n": 24
+  },
+  "test": {
+    "start": "2026-01-01",
+    "end": "2026-12-01",
+    "n": 12,
+    "status": "held out"
+  },
+  "preprocessing": "none: no missing values, no duplicates, no transformations, outliers kept",
+  "mase_scale_train_m3s": 3284.76
+}
