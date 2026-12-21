@@ -1,6 +1,6 @@
 # Data documentation
 
-This project uses permitted open data only. No restricted data, credentials or personal information are committed. The processed monthly CSV is kept out of Git; any user can rebuild it from the source with the script in `src/` (see "Retrieval steps" below).
+This project uses permitted open data only. No restricted data, credentials or personal information are committed. The raw daily API response (`raw/kratie_glofas_daily_openmeteo.json`) and the final processed monthly series (`processed/kratie_glofas_monthly.csv`) are committed for inspection and reproducibility. Any user can also rebuild them from the source with the script in `src/` (see "Retrieval steps" below).
 
 ## Dataset record
 
@@ -35,8 +35,8 @@ This project uses permitted open data only. No restricted data, credentials or p
 
 ## Files
 
-- `raw/`: downloaded source data (ignored by Git). `kratie_glofas_daily_openmeteo.json` is the raw daily API response.
-- `processed/`: `kratie_glofas_monthly.csv` is the monthly series (ignored by Git and rebuilt by the script). Notebook 02 also writes `model_train.csv`, `model_validation.csv` and `split_record.json` (prepared development partitions, ignored by Git). Notebook 05 writes `backtest_errors.csv` (ignored by Git).
+- `raw/`: downloaded source data. `kratie_glofas_daily_openmeteo.json` is the raw daily API response and is committed to Git.
+- `processed/`: `kratie_glofas_monthly.csv` is the monthly series and is committed to Git (and can be rebuilt by the script). Notebook 02 also writes `model_train.csv`, `model_validation.csv` and `split_record.json` (prepared development partitions, ignored by Git); notebooks 03–05 write `val_predictions_baseline.csv`, `val_predictions.csv` and `backtest_errors.csv` (intermediate outputs, ignored by Git).
 
 ## Retrieval steps
 

@@ -82,7 +82,7 @@ The final forecast covers **January–December 2027**, from the frozen SARIMA(1,
 
 ```
 README.md | requirements.txt | .gitignore
-data/README.md, raw/, processed/            (raw and processed data are ignored by Git)
+data/README.md, raw/, processed/            (raw JSON and monthly CSV committed; intermediates ignored)
 notebooks/project/
   01_data_exploration.ipynb      A3.1: audit, plot, STL, stationarity, ACF/PACF
   02_data_preparation.ipynb      A3.2: audit, split, preparation rules
@@ -107,7 +107,7 @@ src/           fetch_glofas_openmeteo.py (Open-Meteo Flood API read of the GloFA
 ## Repository setup and reproduction
 
 1. Clone this repository. From the repository root install the packages: `python -m pip install -r requirements.txt`.
-2. Rebuild the data (not committed because `data/` is ignored):
+2. Refresh or rebuild the data (the committed raw JSON and monthly CSV are overwritten with a fresh fetch):
 
 ```bash
 # Open-Meteo Flood API, no account needed; requests data up to today
