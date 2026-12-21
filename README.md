@@ -21,7 +21,7 @@ Final project for TSA301 Time Series Analysis, Module 1
 | Cheang Youpheng | Youpheng70 | Evaluation protocol, backtest and residual review; presentation: holdout and backtest |
 | Chea Sela | Zayn-Trippo | Forecast interpretation, decision use and limitations; presentation: forecast and decisions |
 
-Contribution log: [docs/team_contributions.md](docs/team_contributions.md). All four accounts are invited as collaborators with write access (sent 2026-12-20). The log records only work that was actually done; each member adds their own evidence.
+Contribution log: [docs/team_contributions.md](docs/team_contributions.md). The repository owner and the three teammates have write access (collaborator invitations sent 2026-12-20; Youpheng70 accepted on 2026-12-21). The log records only work that was actually done; each member adds their own evidence.
 
 ## Data and forecasting task
 
