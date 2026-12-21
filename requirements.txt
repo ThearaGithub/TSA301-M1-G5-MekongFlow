@@ -1,11 +1,7 @@
-cdsapi
-dask
 jupyter
 matplotlib
-netCDF4
 numpy
 pandas
 requests
 scipy
 statsmodels
-xarray

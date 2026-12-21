@@ -1,6 +1,6 @@
 # Independent project checkpoints
 
-Status as of 2026-12-20. Checked items are complete in the repository; open team items are listed at the end.
+Status as of 2026-12-21. Checked items are complete in the repository; open team items are listed at the end.
 
 ## Registration — Due 17 Dec (ungraded)
 - [x] Preferred and alternative topics, sources and categories registered; no duplicate
@@ -43,7 +43,7 @@ Complete project notebook 06 and verify the entire project workflow.
 - [x] `docs/presentation.pdf` and contribution evidence; every member prepared for individual defence
 - [x] AI assistance, external code and data acknowledged; optional deployment is ungraded
 - [x] Repository accessible; checkpoint commit/tag recorded; each member ready to demonstrate work
-- Evidence: tag `a4.1`; `notebooks/project/06_final_forecast.ipynb`; `presentation/` updated 2026-12-20; `docs/presentation.pdf`.
+- Evidence: tag `a4.1`; `notebooks/project/06_final_forecast.ipynb`; `presentation/` updated 2026-12-21; `docs/presentation.pdf`.
 - Open: each member rehearses their section and is ready for the individual defence; contribution rows are updated with real teammate evidence.
 
 For **each** checkpoint, submit the repository link with a dated commit or tag via the lecturer-announced channel. The registration is ungraded. See `assessment_rubrics.md` for the existing criteria and five performance levels.

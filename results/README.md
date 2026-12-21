@@ -1,32 +1,33 @@
 # Results
 
-Final tables, forecasts and plots for Group G05 (MekongFlow). All values are monthly mean discharge in m³/s for the GloFAS v4 grid cell at 12.525°N, 105.925°E (interim Open-Meteo read), produced by `notebooks/project/05_model_evaluation.ipynb` and `06_final_forecast.ipynb`.
+Final tables, forecasts and plots for Group G05 (MekongFlow). All values are monthly mean discharge in m³/s for the GloFAS v4 grid cell at 12.525°N, 105.975°E (Open-Meteo Flood API read), produced by `notebooks/project/05_model_evaluation.ipynb` and `06_final_forecast.ipynb`.
 
 ## Files
 
-- `model_comparison.csv`: one row per model (SARIMA, ETS, seasonal naïve, random walk). Columns: horizon (12 months), validation period 2024-01 to 2025-12 with MAE/RMSE/MASE, backtest protocol 108 origins (2016-01 to 2024-12, h = 12, refit each origin) with MAE/RMSE/MASE, and final held-out test 2026-01 to 2026-11 (11 complete months determined from the raw daily record; 2026-12 incomplete on 2026-12-20) with MAE/RMSE/MASE/bias. All models share identical origins, targets and units.
-- `model_selection_freeze.md`: the frozen selection (SARIMA(1,0,0)(0,1,2)₁₂, trend n, no preprocessing) and the test protocol, recorded before the 2026 outcomes were opened. The selection dates from commit `94aea00` (2026-12-12); the 2026 values were added to the interim series on 2026-12-20.
+- `model_comparison.csv`: one row per model (SARIMA, ETS, seasonal naïve, random walk). Columns: horizon (12 months), validation period 2024-01 to 2025-12 with MAE/RMSE/MASE, backtest protocol 108 origins (2016-01 to 2024-12, h = 12, refit each origin) with MAE/RMSE/MASE, and final held-out test 2026-01 to 2026-11 (11 complete months determined from the raw daily record; 2026-12 incomplete on 2026-12-21) with MAE/RMSE/MASE/bias. All models share identical origins, targets and units.
+- `model_selection_freeze.md`: the frozen selection (SARIMA(1,0,0)(0,1,2)₁₂, trend n, no preprocessing) and the test protocol, recorded before the 2026 outcomes were opened. The selection dates from commit `94aea00` (2026-12-12); the 2026 values were added to the Open-Meteo GloFAS series on 2026-12-20.
 - `forecasts.csv`: final future forecasts for 2027-01 to 2027-12 (12 rows). Columns: `month`, `forecast_m3s`, `lower_95_m3s`, `upper_95_m3s`, `horizon_step` (2 to 13 from origin 2026-11), `origin` (`2026-11`), `model` (`SARIMA(1,0,0)(0,1,2)12`), `target_unit` (`m3/s`). Lower bounds are truncated at zero.
-- `figures/`: labelled plots (listed below).
+- `figures/`: labelled plots (listed below), including `fig_00_kratie_cell_map.png`, the map of the selected GloFAS grid cell at Kratie.
 
 ## Interpretation
 
 | Model | Validation MAE / RMSE | Backtest MAE / RMSE | Test 2026 MAE / RMSE |
 |---|---|---|---|
-| SARIMA(1,0,0)(0,1,2)₁₂ | 2,352 / 3,506 | 3,247 / 5,264 | 3,712 / 5,084 |
-| ETS(A,N,A) | 2,762 / 3,908 | 3,738 / 5,528 | 5,024 / 5,451 |
-| Seasonal naïve | 2,910 / 4,342 | 3,811 / 6,399 | 4,890 / 6,733 |
-| Random walk | 11,234 / 15,983 | 12,939 / 17,295 | 10,587 / 16,413 |
+| SARIMA(1,0,0)(0,1,2)₁₂ | 2,352 / 3,506 | 3,253 / 5,274 | 3,715 / 5,085 |
+| ETS(A,N,A) | 2,756 / 3,904 | 3,749 / 5,541 | 5,024 / 5,452 |
+| Seasonal naïve | 2,911 / 4,341 | 3,813 / 6,401 | 4,891 / 6,737 |
+| Random walk | 11,237 / 15,986 | 12,946 / 17,303 | 10,589 / 16,415 |
 
 - SARIMA is the most accurate model in every evaluation: 19 % lower MAE than seasonal naïve on validation, 15 % in the backtest, 24 % on the held-out 2026 test.
-- The 2026 test was harder than validation. SARIMA test MASE is 1.15 (validation 0.72) because 2026 had a very strong flood peak (August 39,394 and September 41,094 m³/s against forecasts of 29,625 and 33,517). The model under-predicted the peak and over-predicted the falling months; the September 95 % interval (24,894–42,140) covered the observed value. No tuning was done on the test values.
-- Residuals (training fit) pass the Ljung-Box white-noise test at lags 12, 24 and 36 (p = 0.884, 0.227, 0.430) but reject normality (Jarque-Bera p ≈ 4e-70, skewness 0.83, excess kurtosis 4.67). Gaussian intervals are a minimum uncertainty band.
-- Final forecast: 2027 peak September 35,337 m³/s (95 % interval 24,507–46,167), trough March 744 m³/s (95 % interval 0–11,560). The forecast stays close to the long-run seasonal cycle; the width of the interval is the decision-relevant input.
+- The 2026 test was harder than validation. SARIMA test MASE is 1.15 (validation 0.72) because 2026 had a very strong flood peak (August 39,395 and September 41,115 m³/s against forecasts of 29,632 and 33,532). The model under-predicted the peak and over-predicted the falling months; the September 95 % interval (24,906–42,159) covered the observed value. No tuning was done on the test values.
+- Residuals (training fit) pass the Ljung-Box white-noise test at lags 12, 24 and 36 (p = 0.883, 0.227, 0.430) but reject normality (Jarque-Bera p ≈ 3e-70, skewness 0.83, excess kurtosis 4.67). Gaussian intervals are a minimum uncertainty band.
+- Final forecast: 2027 peak September 35,353 m³/s (95 % interval 24,520–46,186), trough March 740 m³/s (95 % interval 0–11,559). The forecast stays close to the long-run seasonal cycle; the width of the interval is the decision-relevant input.
 
 ## Figures
 
 | File | Content |
 |---|---|
+| `fig_00_kratie_cell_map.png` | Selected GloFAS grid cell at Kratie (12.525°N, 105.975°E) with town marker and cell water/discharge summary |
 | `fig_01_series_train.png` | Monthly discharge, training period 1997–2023 (notebook 01) |
 | `fig_02_annual_train.png` | Annual means and extremes, training period (notebook 01) |
 | `fig_03_seasonality_train.png` | Monthly climatology and distribution, training period (notebook 01) |

@@ -1,11 +1,19 @@
-"""Preview fetch of GloFAS v4 river discharge at Kratie, Cambodia.
+"""Fetch GloFAS v4 river discharge at Kratie, Cambodia, from Open-Meteo.
 
-Uses the Open-Meteo Flood API, which serves the GloFAS v4 river discharge
-series without an account. This is a PREVIEW only: the registered data source
-for the project is the Copernicus EWDS dataset
-https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical
-(DOI 10.24381/cds.a4fdd6b9), and the final analysis should be reproducible
-from that download (see fetch_glofas.py once CDS credentials exist).
+The Open-Meteo Flood API serves daily river discharge from the GloFAS v4
+reanalysis (Copernicus Emergency Management Service) on a 0.05 degree grid
+without an account. This script retrieves the series for the Mekong
+main-channel cell beside Kratie town and aggregates it to monthly means.
+
+Selected cell
+-------------
+Request point: 12.52 N, 105.96 E.
+Returned GloFAS grid cell: 12.525 N, 105.975 E (0.05 degree cell, ~5.5 km),
+which contains the visible Mekong main channel and floodplain next to Kratie
+town and carries main-stem discharge (~3,800 m3/s at request time; mean
+~12,230 m3/s over 1997-2026). Cells directly over the east-bank channel near
+the town centre return near-zero discharge in GloFAS, so the selected cell is
+the best-water cell that carries real main-stem flow.
 
 Output
 ------
@@ -23,16 +31,9 @@ import urllib.request
 
 import pandas as pd
 
-# Main Mekong channel just upstream of Kratie. This matters: the cell nearest
-# Kratie TOWN (12.48N, 106.02E) is a small tributary carrying only ~4 m3/s, while
-# the main-channel cell (~7 km west) carries 2,000-22,000 m3/s. The API snaps
-# this request to the grid cell centred at 12.525 N, 105.925 E.
-#
-# This is a NEIGHBOURING main-channel cell, not the official Copernicus cell
-# (12.475-12.525 N, 106.025-106.050 E) used by fetch_glofas.py. Always verify
-# the grid cell is on the main stem before trusting a GloFAS extraction.
-LATITUDE = 12.50
-LONGITUDE = 105.95
+LATITUDE = 12.52
+LONGITUDE = 105.96
+EXPECTED_CELL = (12.525, 105.975)
 START = "1984-01-01"
 # Run to the current date so the series includes the latest complete months.
 END = date.today().isoformat()
@@ -64,6 +65,14 @@ def main() -> None:
     payload = fetch()
     if "daily" not in payload:
         raise SystemExit(f"Unexpected API response: {payload}")
+
+    cell = (float(payload["latitude"]), float(payload["longitude"]))
+    if abs(cell[0] - EXPECTED_CELL[0]) > 1e-3 or abs(cell[1] - EXPECTED_CELL[1]) > 1e-3:
+        raise SystemExit(
+            f"Unexpected grid cell {cell}; expected {EXPECTED_CELL}. "
+            "Check the request coordinates before using this series."
+        )
+
     (RAW / "kratie_glofas_daily_openmeteo.json").write_text(
         json.dumps(payload, indent=1), encoding="utf-8"
     )

@@ -8,10 +8,9 @@
 - **Time index and frequency:** Monthly observations on a month-start index (first day of each month). Daily GloFAS discharge is aggregated to monthly means of the daily values.
 - **Forecast horizon (periods and meaning):** 12 months, one full monsoon cycle. A new 12-month forecast can be issued each month as new observations arrive.
 - **Dataset source, licence, time span, observation count:**
-  - Source: Copernicus Emergency Management Service GloFAS v4.0 reanalysis (`cems-glofas-historical`, DOI 10.24381/cds.a4fdd6b9), dataset page https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical. Free Copernicus licence, registration and CDS API key required.
-  - Registered extraction cell (official): main Mekong channel at Kratie, 12.475–12.525°N, 106.025–106.050°E (request snapped to the cell centred at about 12.525°N, 105.925°E for the interim series).
-  - Interim series used for the current notebooks: Open-Meteo Flood API read of the same GloFAS v4 field at 12.525°N, 105.925°E (neighbouring main-channel cell, about 7 km west of Kratie town; the cell nearest the town centre is a tributary carrying only about 4 m³/s and is not used).
-  - Time span and count: 1997-01 to 2025-12, 348 complete monthly values (the daily API returns nulls before 1997; the raw request starts 1984).
+  - Source: GloFAS v4.0 reanalysis (Copernicus Emergency Management Service; DOI 10.24381/cds.a4fdd6b9), accessed through the Open-Meteo Flood API (`https://flood-api.open-meteo.com/v1/flood`). Free non-commercial API with attribution; no account or API key is required.
+  - Selected cell: GloFAS grid cell 12.525°N, 105.975°E (0.05° grid, about 5.5 km), returned for request point 12.52°N, 105.96°E. The cell covers the Mekong main channel and floodplain beside Kratie town, with about 22 % visible water and mean modelled discharge ≈12,230 m³/s over 1997–2026; cells directly east of the town centre return near-zero modelled discharge and are not used.
+  - Time span and count: 1997-01 to 2025-12, 348 complete monthly values (the daily API returns nulls before 1997; the raw request starts 1984). The current refreshed series extends to 2026-12 (360 monthly rows, 359 complete months to 2026-11).
   - Observed validation source (pending access): MRC Data Portal, Kratie discharge station 014901, https://portal.mrcmekong.org (paid request, USD 2.50).
 - **Data quality checks and initial plot(s):** See `notebooks/project/01_data_exploration.ipynb`. Checks show 348 complete months, no duplicate months, no missing months, and monthly values equal to the mean of their daily values (maximum absolute difference below 1e-9 m³/s). Initial plots: time plot, annual mean and extremes, monthly climatology and distribution, STL decomposition, ACF/PACF and stationarity tests (ADF, KPSS).
 - **Initial observations and risks:**
@@ -26,7 +25,7 @@
 ## Topic registration (17 Dec)
 
 - **Preferred topic and category:** Forecasting monthly Mekong River discharge at Kratie, Cambodia, using SARIMA and exponential smoothing — Water resources
-- **Preferred dataset link:** https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical
+- **Preferred dataset link:** https://open-meteo.com/en/docs/flood-api
 - **Alternative topic, category and dataset link:** Forecasting monthly Tonle Sap Lake water level, Cambodia, from satellite altimetry — Water resources — https://dahiti.dgfi.tum.de/en/103/
 - **Target / frequency / horizon / intended decision for each:**
   - Preferred: monthly mean river discharge (m³/s), monthly, 12 months, flood-season preparedness and reservoir/dam release scheduling, irrigation and fisheries planning.

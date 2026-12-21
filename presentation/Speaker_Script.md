@@ -1,16 +1,16 @@
 # TSA301 M1 · Group G05 · Speaker script
 
 **Project:** Forecasting monthly Mekong discharge at Kratie with SARIMA and exponential smoothing
-**Deck:** `TSA301-M1-G5-MekongFlow_Slides.pptx`, 16 main slides + 3 appendix slides
+**Deck:** `TSA301-M1-G5-MekongFlow_Slides.pptx`, 17 main slides + 3 appendix slides
 **Total time:** 12 minutes presenting + Q&A
 **Format:** 4 speakers, 3 minutes each, in this order
 
 | # | Speaker | Slides | Clock |
 |---|---|---|---|
-| 1 | **Theara** (Khon Sotheara) | 1–6 | 0:00 – 3:00 |
-| 2 | **Udomvirak** (Khann Udomvirak) | 7–9 | 3:00 – 6:00 |
-| 3 | **Youpheng** (Cheang Youpheng) | 10–12 | 6:00 – 9:00 |
-| 4 | **Sela** (Chea Sela) | 13–16 | 9:00 – 12:00 |
+| 1 | **Theara** (Khon Sotheara) | 1–7 | 0:00 – 3:00 |
+| 2 | **Udomvirak** (Khann Udomvirak) | 8–10 | 3:00 – 6:00 |
+| 3 | **Youpheng** (Cheang Youpheng) | 11–13 | 6:00 – 9:00 |
+| 4 | **Sela** (Chea Sela) | 14–17 | 9:00 – 12:00 |
 
 ---
 
@@ -21,13 +21,13 @@
 3. Each section is about **390 spoken words ≈ 3 minutes** at a calm pace (130 words per minute). Youpheng's section is slightly longer because it now includes the held-out 2026 test; drop the `[optional]` sentences if you run over.
 4. The clock is cumulative. If a speaker runs over, the next speaker absorbs it by dropping the bracketed `[optional]` sentences.
 5. Never read a number that is not on the slide. Where the script rounds a figure on purpose ("19 percent", "about 24,500 to 46,200", "about 35,300"), the exact value is on the slide, in `results/model_comparison.csv`, or in the appendix; keep the rounded form and do not read decimals aloud.
-6. Forecast origin: the interim series was refreshed on 2026-12-20. December 2026 is incomplete, so the final fit uses 359 complete months (1997-01 to 2026-11) and the forecast covers 2027. If you re-run `notebooks/project/06_final_forecast.ipynb` after 1 January 2027, December becomes complete and the 2027 numbers change slightly; update slides 13, 14, 16 and this script before presenting.
+6. Forecast origin: the Open-Meteo GloFAS series was refreshed on 2026-12-21. December 2026 is incomplete (21 of 31 days), so the final fit uses 359 complete months (1997-01 to 2026-11) and the forecast covers 2027. If you re-run `notebooks/project/06_final_forecast.ipynb` after 1 January 2027, December becomes complete and the 2027 numbers change slightly; update slides 14, 15, 17 and this script before presenting.
 
 ### If you are running late
-- Theara: drop the third bullet on slide 5 (peak-height point).
-- Udomvirak: drop the last sentence of slide 8 (the lag-24 explanation).
-- Youpheng: drop the heuristic-initialisation sentence on slide 11 and the last two sentences about over-predicted months.
-- Sela: drop the fourth limitation on slide 15.
+- Theara: drop the third bullet on slide 6 (peak-height point) or shorten the map commentary on slide 5.
+- Udomvirak: drop the last sentence of slide 9 (the lag-24 explanation).
+- Youpheng: drop the heuristic-initialisation sentence on slide 12 and the last two sentences about over-predicted months.
+- Sela: drop the fourth limitation on slide 16.
 
 ### If you are running early
 - Add the numbers cheat sheet detail from the appendix, or take one question before moving on.
@@ -35,7 +35,7 @@
 ---
 
 
-## 1. Theara, slides 1–6 (0:00 – 3:00)
+## 1. Theara, slides 1–7 (0:00 – 3:00)
 
 ### Slide 1. Title (0:00)
 
@@ -51,27 +51,35 @@
 
 *Delivery: five seconds, then move. Do not read the table aloud.*
 
-### Slide 3. One gauge that summarises the upper Mekong (0:00:40)
+### Slide 3. One gauge that summarises the upper Mekong (0:00:35)
 
 > Why Kratie? It is the reference gauge on the main stem upstream of Phnom Penh, before the river splits into the Tonle Sap and the delta. Almost all the water that arrives in Cambodia passes this one gauge, so a single series summarises the whole upper catchment.
 >
 > Three decisions depend on it. Flood-season preparedness. Dam and reservoir release scheduling. Irrigation and fisheries planning around the Tonle Sap flood pulse.
 >
-> And look at the scale in the training years. August 2018: 50,755 cubic metres per second. March 2020: 374. A factor of 136 in the same river, with a mean near 12,100.
+> And look at the scale in the training years. August 2018: 50,762 cubic metres per second. March 2020: 372. A factor of 136 in the same river, with a mean near 12,100.
 
-*Delivery: point at the 50,755 and the 374 tiles. Pause after "factor of 136".*
+*Delivery: point at the 50,762 and the 372 tiles. Pause after "factor of 136".*
 
-### Slide 4. GloFAS data (0:01:15)
+### Slide 4. GloFAS data (0:01:05)
 
-> Our data is GloFAS version 4, the Copernicus global flood awareness reanalysis. It is modelled discharge on a five-kilometre grid, daily, from 1979. We take the grid cell on the main channel and average daily values to monthly means. The interim Open-Meteo read covers 1997 onward.
+> Our data is GloFAS version 4, the Copernicus global flood awareness reanalysis, accessed through the Open-Meteo Flood API. It is modelled discharge on a 0.05-degree grid, about five kilometres, daily. The API returns values from 1997 onward, so our usable record starts in 1997.
 >
-> We use 359 complete months, January 1997 to November 2026, with no gaps, no duplicates, and every monthly value is the mean of its daily values. December 2026 is incomplete on the forecast date, so it is excluded. The exploration, validation and model selection used only data to December 2025.
+> We take the GloFAS grid cell on the main channel beside Kratie town and average daily values to monthly means. The series has 360 monthly rows, January 1997 to December 2026. We use 359 complete months, January 1997 to November 2026, with no gaps, no duplicates, and every monthly value is the mean of its daily values. December 2026 has only 21 of 31 days on the forecast date, so it is excluded. The exploration, validation and model selection used only data to December 2025.
 >
 > One honesty point. GloFAS is modelled, not gauged. Dry-season levels run lower than the real MRC gauge at Kratie, so we trust the seasonal shape and the year-to-year ordering, not the absolute dry-season numbers. That caveat is written into the data README and the notebooks.
 
 *Delivery: the "honesty point" box is the most important part of your section. Slow down for it.*
 
-### Slide 5. A stable twelve-month cycle, no trend (0:02:00)
+### Slide 5. The study cell at Kratie (0:01:45)
+
+> This is the actual GloFAS grid cell behind the series. The green box is the 0.05-degree cell centred at 12.525 degrees north, 105.975 degrees east, about five and a half kilometres across. It sits on the Mekong main channel and floodplain right beside Kratie town, shown by the white dot.
+>
+> We checked candidate cells against satellite imagery and OpenStreetMap water. This cell is about 22 percent visible water once islands and sandbars are excluded, and its mean GloFAS discharge is about 12,230 cubic metres per second over 1997 to 2026. Cells directly east of the town centre return near-zero modelled discharge, under one percent of the main-stem flow, so this is the highest-water cell that actually carries the main river.
+
+*Delivery: point at the green cell, then at Kratie town. This answers the lecturer's request to document the selected coordinates. Keep it under 30 seconds.*
+
+### Slide 6. A stable twelve-month cycle, no trend (0:02:15)
 
 > Here is the series in the training period, 1997 to 2023. Mean flow is about 12,000 cubic metres per second; the range is enormous.
 >
@@ -79,9 +87,9 @@
 
 *Delivery: trace one monsoon cycle with your hand. Do not read the axis.*
 
-### Slide 6. Seasonality is the whole story (0:02:30)
+### Slide 7. Seasonality is the whole story (0:02:40)
 
-> The seasonality is the story. September averages 32,517 cubic metres per second and carries 22.4 percent of the annual flow. March averages 1,153 and carries less than one percent.
+> The seasonality is the story. September averages 32,532 cubic metres per second and carries 22.4 percent of the annual flow. March averages 1,149 and carries less than one percent.
 >
 > STL puts seasonal strength at 0.880, very strong, and trend strength at 0.055. That single fact drives the whole method: the model has to capture the season, and it does not need to chase a trend.
 >
@@ -92,9 +100,9 @@
 ---
 
 
-## 2. Udomvirak, slides 7–9 (3:00 – 6:00)
+## 2. Udomvirak, slides 8–10 (3:00 – 6:00)
 
-### Slide 7. Stationarity and the orders it implies (3:00)
+### Slide 8. Stationarity and the orders it implies (3:00)
 
 > Thank you, Theara.
 >
@@ -106,7 +114,7 @@
 
 *Delivery: the bottom bar is your summary. Say it while pointing at it.*
 
-### Slide 8. SARIMA selection (3:50)
+### Slide 9. SARIMA selection (3:50)
 
 > We fitted six candidate SARIMAs on the training sample and ranked them by AICc. The winner is SARIMA(1,0,0)(0,1,2) with twelve-month seasonality, and no trend term.
 >
@@ -116,7 +124,7 @@
 
 *Delivery: this slide is the one a marker will probe. Know that AICc differences under about 2 are not meaningful.*
 
-### Slide 9. ETS, benchmarks, protocol (4:35)
+### Slide 10. ETS, benchmarks, protocol (4:35)
 
 > For exponential smoothing we compared four variants on the training sample and chose ETS(A,N,A): additive error, no trend, additive seasonality. Alpha is 0.18, so it updates slowly, and gamma is essentially zero, so the seasonal pattern is treated as fixed.
 >
@@ -131,39 +139,39 @@
 ---
 
 
-## 3. Youpheng, slides 10–12 (6:00 – 9:00)
+## 3. Youpheng, slides 11–13 (6:00 – 9:00)
 
-### Slide 10. Holdout (6:00)
+### Slide 11. Holdout (6:00)
 
 > Thank you.
 >
-> Start with the holdout: 2024 and 2025, years the models never saw. SARIMA has the lowest MAE at 2,352 cubic metres per second. ETS is next at 2,762. Seasonal naive is 2,910. And a random walk is hopeless at 11,234, which is a useful reminder of why we need a model at all.
+> Start with the holdout: 2024 and 2025, years the models never saw. SARIMA has the lowest MAE at 2,352 cubic metres per second. ETS is next at 2,756. Seasonal naive is 2,910. And a random walk is hopeless at 11,237, which is a useful reminder of why we need a model at all.
 >
 > SARIMA is 19 percent better than seasonal naive. The plot shows why: 2024 was a low-flow year, 2025 recovered, and SARIMA tracks the shape of both.
 >
-> Two things I will not oversell. First, both real models under-forecast on average, with a bias of plus 1,236 for SARIMA. Second, the shaded interval is wide. That is not a defect in the plot; it is the actual uncertainty.
+> Two things I will not oversell. First, both real models under-forecast on average, with a bias of plus 1,234 for SARIMA. Second, the shaded interval is wide. That is not a defect in the plot; it is the actual uncertainty.
 
 *Delivery: "which is a useful reminder of why we need a model at all" is the line that lands. Pause after it.*
 
-### Slide 11. 108-origin backtest and the 2026 test (6:50)
+### Slide 12. 108-origin backtest and the 2026 test (6:50)
 
 > One holdout is one draw, so we backtested. 108 origins, twelve months ahead from each, refitting at every origin.
 >
-> The ranking is the same and the gaps are wider. SARIMA 3,248. ETS 3,738. Seasonal naive 3,811. Random walk 12,939. SARIMA beats seasonal naive by about 15 percent, now averaged over 5,184 errors rather than 24.
+> The ranking is the same and the gaps are wider. SARIMA 3,253. ETS 3,749. Seasonal naive 3,811. Random walk 12,946. SARIMA beats seasonal naive by about 15 percent, now averaged over 5,184 errors rather than 24.
 >
 > The right-hand panel is the interesting part. SARIMA is flat across all twelve horizons. ETS degrades as the horizon grows and is actually worse than seasonal naive by month four. So the choice is not close, and it is not an artefact of one year.
 >
-> We also stress-tested a choice that looked arbitrary. If we initialise ETS heuristically instead of estimating the states, its MAE improves to 3,575, better, but still behind SARIMA. The ranking survives.
+> We also stress-tested a choice that looked arbitrary. If we initialise ETS heuristically instead of estimating the states, its MAE improves to 3,577, better, but still behind SARIMA. The ranking survives.
 >
-> Then we tested the frozen selection once on 2026, January to November, the eleven complete months. SARIMA again had the lowest MAE: 3,712, against 4,890 for seasonal naive and 5,024 for ETS. The random walk was 10,587. So the ranking holds on unseen data. The absolute error is larger than in validation, because 2026 had a very strong flood peak: August 39,394 and September 41,094 cubic metres per second. SARIMA forecast 29,625 for August and 33,517 for September, so it under-predicted the peak and over-predicted the falling months. Its test MASE is 1.15. That is the honest result, and we did not retune on it.
+> Then we tested the frozen selection once on 2026, January to November, the eleven complete months. SARIMA again had the lowest MAE: 3,715, against 4,891 for seasonal naive and 5,024 for ETS. The random walk was 10,589. So the ranking holds on unseen data. The absolute error is larger than in validation, because 2026 had a very strong flood peak: August 39,395 and September 41,115 cubic metres per second. SARIMA forecast 29,632 for August and 33,532 for September, so it under-predicted the peak and over-predicted the falling months. Its test MASE is 1.15. That is the honest result, and we did not retune on it.
 
 *Delivery: the flat-versus-degrading lines are the visual argument. Point at them. For the 2026 test, slow down on "we did not retune on it".*
 
-### Slide 12. Residual diagnostics (7:50)
+### Slide 13. Residual diagnostics (7:50)
 
 > Finally, the residuals from the training fit. If the model has captured the structure, what is left should be white noise.
 >
-> Ljung–Box gives p equal to 0.884 at lag 12, 0.227 at 24, and 0.430 at 36. We cannot reject white noise at any of them, and the residual ACF confirms it. So there is no remaining linear structure for a better SARIMA order to find.
+> Ljung–Box gives p equal to 0.883 at lag 12, 0.227 at 24, and 0.430 at 36. We cannot reject white noise at any of them, and the residual ACF confirms it. So there is no remaining linear structure for a better SARIMA order to find.
 >
 > But normality fails badly. The Jarque–Bera p-value is below 0.001, skewness is 0.83, excess kurtosis is 4.67. That is not the model breaking; that is the 2018 flood and the 2024 drought sitting in the tail.
 >
@@ -174,21 +182,21 @@
 ---
 
 
-## 4. Sela, slides 13–16 (9:00 – 12:00)
+## 4. Sela, slides 14–17 (9:00 – 12:00)
 
-### Slide 13. 2027 forecast (9:00)
+### Slide 14. 2027 forecast (9:00)
 
 > Thanks, Youpheng.
 >
 > We refit the frozen SARIMA on all 359 complete months, January 1997 to November 2026, and forecast 2027. December 2026 is incomplete on the forecast date, so the origin is November 2026.
 >
-> The peak is 35,337 in September. The trough is 744 in March. Compare those with the long-run averages for 1997 to 2025: September 32,877, March 1,116. So the model forecasts a near-normal 2027, close to the seasonal cycle, not a repeat of the 2018 flood or a repeat of the 2024 drought.
+> The peak is 35,353 in September. The trough is 740 in March. Compare those with the long-run averages for 1997 to 2025: September 32,892, March 1,112. So the model forecasts a near-normal 2027, close to the seasonal cycle, not a repeat of the 2018 flood or a repeat of the 2024 drought.
 >
 > In my view the point forecast is the least useful part. The September 95 percent interval runs from about 24,500 to 46,200. That range covers both a moderate and a strong flood season, and that range is the number a planner can actually use. Remember the residuals are fat-tailed, so read the band as a minimum width.
 
 *Delivery: "near-normal" is the message. Repeat it once, do not add hedges.*
 
-### Slide 14. How a planner should read it (9:50)
+### Slide 15. How a planner should read it (9:50)
 
 > So what do you do with it? Three users, three readings.
 >
@@ -202,7 +210,7 @@
 
 *Delivery: three users, three readings: keep the rhythm. The last sentence is the honesty line; say it slowly.*
 
-### Slide 15. Four limitations (10:40)
+### Slide 16. Four limitations (10:40)
 
 > Now the limitations, bluntly.
 >
@@ -216,7 +224,7 @@
 
 *Delivery: number each one on your fingers. Do not read the cards.*
 
-### Slide 16. Conclusion (11:30)
+### Slide 17. Conclusion (11:30)
 
 > To close.
 >
@@ -237,17 +245,17 @@
 
 These three slides are backup. Do not present them in the twelve minutes.
 
-### Slide 17. Reproducibility (backup)
+### Slide 18. Reproducibility (backup)
 
 > Everything is in the repository. The six project notebooks run in order: 01 exploration, 02 split, 03 baseline, 04 models, 05 validation and the 2026 test, 06 the 2027 forecast. They are executed end to end, and the README gives the commands to rebuild the data and re-run them. Every number on the slides comes from those notebooks and from `results/model_comparison.csv`.
 
-### Slide 18. Model equations (backup)
+### Slide 19. Model equations (backup)
 
 > These are the two estimated models in full. The SARIMA has one autoregressive term, one seasonal difference, and seasonal moving-average terms at lags 12 and 24. The ETS is additive error, no trend, additive seasonality. Nothing was tuned by hand; both were estimated by maximum likelihood in statsmodels.
 
-### Slide 19. Sensitivity checks (backup)
+### Slide 20. Sensitivity checks (backup)
 
-> We re-ran the comparisons that could have been arbitrary. Changing the ETS initialisation from estimated to heuristic gives 3,575 instead of 3,738, still behind SARIMA at 3,248. Picking any of the top three SARIMA orders changes AICc by less than two points and does not change the ranking. The conclusion survives all of them, and it also survives the held-out 2026 test: SARIMA stays the best of the four models.
+> We re-ran the comparisons that could have been arbitrary. Changing the ETS initialisation from estimated to heuristic gives 3,577 instead of 3,749, still behind SARIMA at 3,253. Picking any of the top three SARIMA orders changes AICc by less than two points and does not change the ranking. The conclusion survives all of them, and it also survives the held-out 2026 test: SARIMA stays the best of the four models.
 
 ---
 
@@ -259,12 +267,13 @@ Answer in one or two sentences, then stop. Whoever owns the section answers; the
 | Question | Short answer | Who |
 |---|---|---|
 | Why not use the observed MRC gauge? | It needs a paid request that was still pending. GloFAS is the registered source, and we flag the dry-season bias explicitly. | Theara |
-| GloFAS goes back to 1979, so why start in 1997? | The interim API returns nulls before 1997. The official Copernicus extraction will extend the record; the notebooks re-run unchanged. | Theara |
-| Why does the data stop in November 2026? | December 2026 is incomplete on the forecast date (20 December). A month enters only when its daily record is complete. Re-running notebook 06 after 1 January moves the origin to December 2026. | Theara |
+| Why this grid cell? | It is the highest-water 0.05° cell that actually carries main-stem flow: about 22 % visible water and mean discharge ≈12,230 m³/s. Cells east of the town centre return near-zero modelled discharge. | Theara |
+| GloFAS goes back to 1979, so why start in 1997? | The Open-Meteo Flood API returns nulls before 1997, so the usable record starts in 1997. The same API continues to update the GloFAS series as new days arrive. | Theara |
+| Why does the data stop in November 2026? | December 2026 is incomplete on the forecast date (21 December 2026: 21 of 31 days). A month enters only when its daily record is complete. Re-running notebook 06 after 1 January moves the origin to December 2026. | Theara |
 | Why these SARIMA orders? | ACF/PACF imply one seasonal difference and one AR term; the six-candidate AICc comparison picks the seasonal MA structure, and we chose on parsimony. | Udomvirak |
 | Why no trend term? | STL trend strength is 0.055 and ADF/KPSS show no unit root. A trend would fit noise. | Udomvirak |
 | Is a 15 percent improvement meaningful? | MASE falls from about 1.2 for seasonal naive to 1.04 for SARIMA, and the gain holds flat across all twelve horizons, not just at h = 1. | Youpheng |
-| How did the model do on the 2026 test? | SARIMA stayed the most accurate of the four: MAE 3,712 against 4,890 for seasonal naive. Test MASE rose to 1.15 because the 2026 flood peak was very high; we report it and did not retune. | Youpheng |
+| How did the model do on the 2026 test? | SARIMA stayed the most accurate of the four: MAE 3,715 against 4,891 for seasonal naive. Test MASE rose to 1.15 because the 2026 flood peak was very high; we report it and did not retune. | Youpheng |
 | Why is the interval so wide? | Seasonal amplitude plus fat-tailed residuals, with a residual standard deviation of about 3,900. The width is real uncertainty, not a plotting error. | Youpheng |
 | Can it predict a flood year like 2018? | No. It forecasts the seasonal shape, not extremes. An exceedance or GEV model on top would be the right tool. In 2026 the 95% September interval did cover the observed peak. | Sela |
 | Why not Prophet or an LSTM? | 359 monthly observations is small, and classical models are interpretable and reproducible. A benchmark-first comparison is the stronger result at this sample size. | Udomvirak |
@@ -282,35 +291,35 @@ Answer in one or two sentences, then stop. Whoever owns the section answers; the
 |---|---|
 | Training sample | 324 months, 1997-01 to 2023-12 |
 | Validation sample | 24 months, 2024-01 to 2025-12 |
-| Held-out test | 2026-01 to 2026-11 (11 complete months; 2026-12 incomplete on 2026-12-20) |
+| Held-out test | 2026-01 to 2026-11 (11 complete months; 2026-12 incomplete on 2026-12-21) |
 | Final fit sample | 359 complete months, 1997-01 to 2026-11 (origin 2026-11) |
-| Training mean / min / max | 12,117 / 374 (Mar 2020) / 50,755 (Aug 2018) |
-| Training September mean | 32,517 (22.4% of annual flow) |
-| Training March mean | 1,153 (0.8%) |
+| Training mean / min / max | 12,121 / 372 (Mar 2020) / 50,762 (Aug 2018) |
+| Training September mean | 32,532 (22.4% of annual flow) |
+| Training March mean | 1,149 (0.8%) |
 | STL seasonal / trend strength (training) | 0.880 / 0.055 |
-| SARIMA order | (1,0,0)(0,1,2)₁₂, no trend, training AICc 6064.6 |
+| SARIMA order | (1,0,0)(0,1,2)₁₂, no trend, training AICc 6064.8 |
 | SARIMA coefficients (training fit) | AR1 0.496; SMA12 −0.779; SMA24 −0.127 |
-| ETS | (A,N,A), α = 0.182, γ = 0, training AICc 5402.7 |
-| Holdout MAE | SARIMA 2,352 · ETS 2,762 · naive 2,910 · RW 11,234 |
-| Holdout RMSE | 3,506 · 3,908 · 4,342 · 15,983 |
+| ETS | (A,N,A), α = 0.182, γ = 0, training AICc 5402.9 |
+| Holdout MAE | SARIMA 2,352 · ETS 2,756 · naive 2,910 · RW 11,237 |
+| Holdout RMSE | 3,506 · 3,904 · 4,341 · 15,986 |
 | Holdout MASE | 0.72 · 0.84 · 0.89 · 3.42 |
-| Backtest MAE (108 origins) | SARIMA 3,248 · ETS 3,738 · naive 3,811 · RW 12,939 |
-| Backtest RMSE | 5,264 · 5,528 · 6,399 · 17,295 |
+| Backtest MAE (108 origins) | SARIMA 3,253 · ETS 3,749 · naive 3,813 · RW 12,946 |
+| Backtest RMSE | 5,274 · 5,541 · 6,401 · 17,303 |
 | Backtest MASE | 1.04 · 1.20 · 1.22 · 4.11 |
 | Backtest errors | 108 origins × 12 months = 5,184 |
-| ETS heuristic-init backtest MAE | 3,575 |
-| Test 2026 MAE (11 months) | SARIMA 3,712 · ETS 5,024 · naive 4,890 · RW 10,587 |
-| Test 2026 RMSE | 5,084 · 5,451 · 6,733 · 16,413 |
+| ETS heuristic-init backtest MAE | 3,577 |
+| Test 2026 MAE (11 months) | SARIMA 3,715 · ETS 5,024 · naive 4,891 · RW 10,589 |
+| Test 2026 RMSE | 5,085 · 5,452 · 6,737 · 16,415 |
 | Test 2026 MASE | 1.15 · 1.56 · 1.52 · 3.28 |
-| Test 2026 SARIMA bias | −521 m³/s (actual − forecast) |
-| 2026 August / September actual | 39,394 / 41,094 m³/s |
-| 2026 September SARIMA forecast | 33,517 (95% CI 24,894–42,140; observed 41,094 inside) |
-| Ljung–Box p (training residuals) | 0.884 (12) · 0.227 (24) · 0.430 (36) |
-| Jarque–Bera p | 3.75e-70 (< 0.001); skew 0.83; excess kurtosis 4.67 |
-| 2027 peak | 35,337 in September (95% CI 24,507–46,167) |
-| 2027 trough | 744 in March (95% CI 0–11,560) |
-| 2027 August | 31,656 (95% CI 20,826–42,486) |
-| Historical means 1997–2025 | September 32,877; March 1,116 |
+| Test 2026 SARIMA bias | −523 m³/s (actual − forecast) |
+| 2026 August / September actual | 39,395 / 41,115 m³/s |
+| 2026 September SARIMA forecast | 33,532 (95% CI 24,906–42,159; observed 41,115 inside) |
+| Ljung–Box p (training residuals) | 0.883 (12) · 0.227 (24) · 0.430 (36) |
+| Jarque–Bera p | 3.23e-70 (< 0.001); skew 0.83; excess kurtosis 4.67 |
+| 2027 peak | 35,353 in September (95% CI 24,520–46,186) |
+| 2027 trough | 740 in March (95% CI 0–11,559) |
+| 2027 August | 31,661 (95% CI 20,828–42,494) |
+| Historical means 1997–2025 | September 32,892; March 1,112 |
 | Forecast file | `results/forecasts.csv` (12 rows, 2027-01 to 2027-12) |
 
 ---
@@ -324,5 +333,5 @@ Answer in one or two sentences, then stop. Whoever owns the section answers; the
 - [ ] Swap-in plan: if someone is absent, the next speaker reads their notes; every section is written to be readable aloud.
 - [ ] Deck copied to a USB stick and into the group chat (`TSA301-M1-G5-MekongFlow_Slides.pptx`).
 - [ ] Repository link ready to show if asked: `github.com/ThearaGithub/TSA301-M1-G5-MekongFlow`.
-- [ ] Before 4 January: if `python src/preview_glofas_openmeteo.py` is re-run after 1 January 2027, re-run notebook 06, check whether the 2027 numbers changed, and re-export `docs/presentation.pdf` if they did.
+- [ ] Before 4 January: if `python src/fetch_glofas_openmeteo.py` is re-run after 1 January 2027, re-run notebook 06, check whether the 2027 numbers changed, and re-export `docs/presentation.pdf` if they did.
 - [ ] Every member can open notebooks 01–06 and point to their own contribution evidence in `docs/team_contributions.md`.
