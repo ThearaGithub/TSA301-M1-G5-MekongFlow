@@ -4,7 +4,7 @@ Final tables, forecasts and plots for Group G05 (MekongFlow). All values are mon
 
 ## Files
 
-- `model_comparison.csv`: one row per model (SARIMA, ETS, seasonal naïve, random walk). Columns: horizon (12 months), validation period 2024-01 to 2025-12 with MAE/RMSE/MASE, backtest protocol 108 origins (2016-01 to 2024-12, h = 12, refit each origin) with MAE/RMSE/MASE, and final held-out test 2026-01 to 2026-11 (11 complete months; 2026-12 incomplete on 2026-12-20) with MAE/RMSE/MASE/bias. All models share identical origins, targets and units.
+- `model_comparison.csv`: one row per model (SARIMA, ETS, seasonal naïve, random walk). Columns: horizon (12 months), validation period 2024-01 to 2025-12 with MAE/RMSE/MASE, backtest protocol 108 origins (2016-01 to 2024-12, h = 12, refit each origin) with MAE/RMSE/MASE, and final held-out test 2026-01 to 2026-11 (11 complete months determined from the raw daily record; 2026-12 incomplete on 2026-12-20) with MAE/RMSE/MASE/bias. All models share identical origins, targets and units.
 - `model_selection_freeze.md`: the frozen selection (SARIMA(1,0,0)(0,1,2)₁₂, trend n, no preprocessing) and the test protocol, recorded before the 2026 outcomes were opened. The selection dates from commit `94aea00` (2026-12-12); the 2026 values were added to the interim series on 2026-12-20.
 - `forecasts.csv`: final future forecasts for 2027-01 to 2027-12 (12 rows). Columns: `month`, `forecast_m3s`, `lower_95_m3s`, `upper_95_m3s`, `horizon_step` (2 to 13 from origin 2026-11), `origin` (`2026-11`), `model` (`SARIMA(1,0,0)(0,1,2)12`), `target_unit` (`m3/s`). Lower bounds are truncated at zero.
 - `figures/`: labelled plots (listed below).
