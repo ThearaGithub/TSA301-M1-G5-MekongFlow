@@ -1,7 +1,7 @@
 # TSA301 M1 · Group G05 · Speaker script
 
 **Project:** Forecasting monthly Mekong discharge at Kratie with SARIMA and exponential smoothing
-**Deck:** `TSA301-M1-G5-MekongFlow_Slides.pptx`, 17 main slides + 3 appendix slides
+**Deck:** `TSA301-M1-G5-MekongFlow_Slides.pptx`, 17 main slides + 8 appendix slides
 **Total time:** 12 minutes presenting + Q&A
 **Format:** 4 speakers, 3 minutes each, in this order
 
@@ -243,7 +243,7 @@
 
 ## Appendix slides (only if a marker asks)
 
-These three slides are backup. Do not present them in the twelve minutes.
+These eight slides are backup. Do not present them in the twelve minutes.
 
 ### Slide 18. Reproducibility (backup)
 
@@ -256,6 +256,26 @@ These three slides are backup. Do not present them in the twelve minutes.
 ### Slide 20. Sensitivity checks (backup)
 
 > We re-ran the comparisons that could have been arbitrary. Changing the ETS initialisation from estimated to heuristic gives 3,577 instead of 3,749, still behind SARIMA at 3,253. Picking any of the top three SARIMA orders changes AICc by less than two points and does not change the ranking. The conclusion survives all of them, and it also survives the held-out 2026 test: SARIMA stays the best of the four models.
+
+### Slide 21. Held-out 2026 test (backup)
+
+> This is the held-out 2026 test, scored once on the eleven complete months from January to November 2026. SARIMA stays the most accurate model: MAE 3,715, RMSE 5,085, and a bias of minus 523. Seasonal naive has MAE 4,891, so SARIMA is 24 percent better on this test. ETS has MAE 5,024, and random walk is far behind at 10,589. The figure shows SARIMA tracking the flood peak most closely, though it still under-forecasts the peak month. We did not retune anything on 2026.
+
+### Slide 22. Baseline validation (backup)
+
+> This is the baseline validation check for 2024 and 2025. The seasonal naive, the dashed grey line, repeats the same month from the previous year and follows the monsoon shape. The random walk, the flat grey line, holds the last value and misses the cycle completely. Seasonal naive has MAE 2,911; random walk has MAE 11,237, which is 74 percent worse. That is why seasonal naive, not random walk, is the benchmark the real models must beat.
+
+### Slide 23. Annual means and extremes (backup)
+
+> This is the annual view of the training period. Annual means range from 9,525 in 1998 to 15,380 in 2018, but there is no persistent upward or downward direction. Annual peaks range from about 26,000 to 50,762, the August 2018 flood, and annual troughs stay low, with the March 2020 low at 372. The year-to-year variation is real, which is why a trend term would fit noise rather than signal.
+
+### Slide 24. STL decomposition (backup)
+
+> The STL decomposition confirms what the plots suggested. The seasonal component reproduces the annual flood pulse almost exactly every year, with seasonal strength 0.880. The trend component moves slowly, between low and high multi-year states, but its strength is only 0.055, so it is low-frequency variability rather than a persistent drift. The residuals spike in flood and drought years, which the seasonal model does not explain. This is the basis for modelling the season without a trend term.
+
+### Slide 25. ACF/PACF (backup)
+
+> The level ACF decays slowly and has clear spikes at lags 12 and 24, which is the seasonal cycle. After one seasonal difference, the ACF is close to white noise and the cycle is gone. The lag-1 autocorrelation of the differenced series is 0.411, which implies one autoregressive term. Those diagnostics imply d equals zero, D equals one, one AR term and seasonal moving-average terms: the starting point for the six SARIMA candidates, with the final choice made by AICc and parsimony.
 
 ---
 

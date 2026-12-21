@@ -135,9 +135,9 @@ Open team items (must be closed before submission): each teammate accepts the Gi
 
 | File | What it is |
 |---|---|
-| `presentation/TSA301-M1-G5-MekongFlow_Slides.pptx` | 17 main slides + 3 appendix slides, 16:9, speaker notes on every slide (updated 2026-12-21 with the selected-cell map, refreshed data and re-run results) |
+| `presentation/TSA301-M1-G5-MekongFlow_Slides.pptx` | 17 main slides + 8 appendix slides, 16:9, speaker notes on every slide (updated 2026-12-21 with the selected-cell map, refreshed data, re-run results and all figures) |
 | `presentation/Speaker_Script.md` | Full script, timing, Q&A preparation, numbers cheat sheet, appendix lines |
-| `docs/presentation.pdf` | PDF export of the 20 slides, generated from the current deck |
+| `docs/presentation.pdf` | PDF export of the 25 slides, generated from the current deck |
 | `presentation/logos/` | RUPP, Faculty of Engineering and DSE logos used on the title slide |
 
 Run of show: 12 minutes, four speakers, three minutes each (Theara 1–7, Udomvirak 8–10, Youpheng 11–13, Sela 14–17).
@@ -152,7 +152,13 @@ Run of show: 12 minutes, four speakers, three minutes each (Theara 1–7, Udomvi
 
 ![Monthly discharge at Kratie, training period](results/figures/fig_01_series_train.png)
 
+![Annual means and extremes, training period](results/figures/fig_02_annual_train.png)
+
 ![Seasonal cycle and monthly spread, training period](results/figures/fig_03_seasonality_train.png)
+
+![STL decomposition, training period](results/figures/fig_04_stl_train.png)
+
+![ACF and PACF, level and seasonal difference, training period](results/figures/fig_05_acf_pacf_train.png)
 
 **Baseline and models (notebooks 03–04, validation 2024–2025)**
 

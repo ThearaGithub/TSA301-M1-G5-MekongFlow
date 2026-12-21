@@ -27,7 +27,10 @@ Thumbs.db
 results/figures/*.png
 !results/figures/fig_00_kratie_cell_map.png
 !results/figures/fig_01_series_train.png
+!results/figures/fig_02_annual_train.png
 !results/figures/fig_03_seasonality_train.png
+!results/figures/fig_04_stl_train.png
+!results/figures/fig_05_acf_pacf_train.png
 !results/figures/fig_05_baseline_validation.png
 !results/figures/fig_06_holdout_forecast.png
 !results/figures/fig_07_backtest.png
