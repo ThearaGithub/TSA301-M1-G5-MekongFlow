@@ -1,6 +1,6 @@
 # Independent project checkpoints
 
-Status as of 2026-12-21. Checked items are complete in the repository; open team items are listed at the end.
+Status as of 2026-12-28. Checked items are complete in the repository; open team items are listed at the end.
 
 ## Registration — Due 17 Dec (ungraded)
 - [x] Preferred and alternative topics, sources and categories registered; no duplicate
@@ -40,10 +40,11 @@ Complete project notebook 06 and verify the entire project workflow.
 - [x] Complete README, data provenance/retrieval, notebooks, dependency versions and run order
 - [x] `results/model_comparison.csv`, `results/forecasts.csv` and labelled plots in `results/figures/`
 - [x] Forecast dates, units, intended decision, uncertainty and limitations explained
-- [x] `docs/presentation.pdf` and contribution evidence; every member prepared for individual defence
+- [x] `docs/presentation.pdf`, `docs/report.pdf` and `docs/defence_prep.md` produced
+- [ ] Every member's contribution evidence is recorded and every member is ready for individual defence
 - [x] AI assistance, external code and data acknowledged; optional deployment is ungraded
-- [x] Repository accessible; checkpoint commit/tag recorded; each member ready to demonstrate work
-- Evidence: tag `a4.1`; `notebooks/project/06_final_forecast.ipynb`; `presentation/` updated 2026-12-21; `docs/presentation.pdf`.
-- Open: each member rehearses their section and is ready for the individual defence; contribution rows are updated with real teammate evidence.
+- [x] Repository accessible; checkpoint commits/tags recorded; latest `main` is pushed
+- Evidence: tags `a4.1`; `notebooks/project/06_final_forecast.ipynb`; `presentation/` updated 2026-12-21; `docs/presentation.pdf`; `docs/report.pdf`; `docs/defence_prep.md`.
+- Open: each member rehearses their section and is ready for the individual defence; contribution rows are updated with real teammate evidence; Khannudomvirak and Zayn-Trippo accept repository invitations.
 
 For **each** checkpoint, submit the repository link with a dated commit or tag via the lecturer-announced channel. The registration is ungraded. See `assessment_rubrics.md` for the existing criteria and five performance levels.
