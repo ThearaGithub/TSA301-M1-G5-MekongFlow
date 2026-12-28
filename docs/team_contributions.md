@@ -31,6 +31,6 @@ Every member must understand the full workflow and be ready for the individual d
 
 ## Pending team actions
 
-- [x] Youpheng70 accepted the GitHub invitation (2026-12-21); Khannudomvirak and Zayn-Trippo pending.
+- [x] All three teammates accepted the GitHub invitations (Youpheng70 on 2026-12-21; Khannudomvirak and Zayn-Trippo confirmed 2026-12-28).
 - [ ] Each teammate reviews their part of the workflow and adds a real contribution row with evidence.
 - [ ] If the class requires the lecturer as a repository collaborator, invite the lecturer's GitHub account (the repository is public).

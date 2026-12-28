@@ -21,7 +21,7 @@ Final project for TSA301 Time Series Analysis, Module 1
 | Cheang Youpheng | Youpheng70 | Evaluation protocol, backtest and residual review; presentation: holdout and backtest |
 | Chea Sela | Zayn-Trippo | Forecast interpretation, decision use and limitations; presentation: forecast and decisions |
 
-Contribution log: [docs/team_contributions.md](docs/team_contributions.md). Collaborator invitations were sent to the three teammates on 2026-12-20; Youpheng70 accepted on 2026-12-21, while Khannudomvirak and Zayn-Trippo remain pending. The log records only work that was actually done; each member adds their own evidence.
+Contribution log: [docs/team_contributions.md](docs/team_contributions.md). All three teammates have accepted the collaborator invitations (Youpheng70 on 2026-12-21; Khannudomvirak and Zayn-Trippo confirmed 2026-12-28). The log records only work that was actually done; each member adds their own evidence.
 
 ## Data and forecasting task
 
@@ -129,7 +129,7 @@ python src/fetch_glofas_openmeteo.py
 | A4.1 Final portfolio | 4 Jan 2027 | Complete (tag `a4.1`) | `notebooks/project/06_final_forecast.ipynb`, `results/forecasts.csv`, `docs/presentation.pdf`, `docs/report.pdf` |
 | A4.2 Individual defence | 4 Jan 2027 | Preparation | each member must be ready; contribution evidence in `docs/team_contributions.md` |
 
-Open team items (must be closed before submission): each teammate accepts the GitHub invitation; each teammate records their real contribution and review evidence in `docs/team_contributions.md`; lecturer access via the public link (or invite the lecturer's GitHub account if the class requires it).
+Open team items (must be closed before submission): each teammate records their real contribution and review evidence in `docs/team_contributions.md`; lecturer access via the public link (or invite the lecturer's GitHub account if the class requires it).
 
 ## Report
 

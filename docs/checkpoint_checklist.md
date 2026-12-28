@@ -15,7 +15,7 @@ Work in `notebooks/project/01_data_exploration.ipynb`.
 - [x] Reserve final test dates before target-pattern exploration for model selection; use training data for modelling EDA
 - [x] Initial time plot with labelled axes/units and interpretation; suitable dataset justification
 - [x] GitHub README, proposal, team roles, contribution log and data documentation
-- Open: Khannudomvirak and Zayn-Trippo accept invites and confirm their review rows; Youpheng70 accepted on 2026-12-21. Lecturer access via the public link (or invite the lecturer's account if required).
+- Open: Khannudomvirak and Zayn-Trippo confirm their review rows; all invitations accepted (Youpheng70 on 2026-12-21; Khannudomvirak and Zayn-Trippo confirmed 2026-12-28). Lecturer access via the public link (or invite the lecturer's account if required).
 
 ## A3.2 — Due 25 Dec (5%)
 Complete project notebooks 02–04.
@@ -45,6 +45,6 @@ Complete project notebook 06 and verify the entire project workflow.
 - [x] AI assistance, external code and data acknowledged; optional deployment is ungraded
 - [x] Repository accessible; checkpoint commits/tags recorded; latest `main` is pushed
 - Evidence: tags `a4.1`; `notebooks/project/06_final_forecast.ipynb`; `presentation/` updated 2026-12-21; `docs/presentation.pdf`; `docs/report.pdf`; `docs/defence_prep.md`.
-- Open: each member rehearses their section and is ready for the individual defence; contribution rows are updated with real teammate evidence; Khannudomvirak and Zayn-Trippo accept repository invitations.
+- Open: each member rehearses their section and is ready for the individual defence; contribution rows are updated with real teammate evidence.
 
 For **each** checkpoint, submit the repository link with a dated commit or tag via the lecturer-announced channel. The registration is ungraded. See `assessment_rubrics.md` for the existing criteria and five performance levels.
