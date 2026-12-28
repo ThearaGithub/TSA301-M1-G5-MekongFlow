@@ -97,7 +97,7 @@ results/
   model_selection_freeze.md      frozen selection and evaluation protocol
   figures/                       labelled plots (see Figures), including the selected-cell map
 docs/
-  project_proposal.md, team_contributions.md, presentation_outline.md,
+  project_proposal.md, team_contributions.md, presentation_outline.md, defence_prep.md,
   assessment_rubrics.md, checkpoint_checklist.md, getting_started.md,
   scaffold_workflow.md, resources.md, presentation.pdf, report.pdf
 presentation/  slides (.pptx), speaker script (.md) and logos
@@ -147,6 +147,8 @@ Open team items (must be closed before submission): each teammate accepts the Gi
 | `presentation/logos/` | RUPP, Faculty of Engineering and DSE logos used on the title slide |
 
 Run of show: 12 minutes, four speakers, three minutes each (Theara 1–7, Udomvirak 8–10, Youpheng 11–13, Sela 14–17).
+
+Defence preparation: [docs/defence_prep.md](docs/defence_prep.md) — the five core “Defend Your Decisions” answers plus likely follow-up questions.
 
 ## Figures
 
