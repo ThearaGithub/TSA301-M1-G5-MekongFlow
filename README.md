@@ -99,7 +99,7 @@ results/
 docs/
   project_proposal.md, team_contributions.md, presentation_outline.md,
   assessment_rubrics.md, checkpoint_checklist.md, getting_started.md,
-  scaffold_workflow.md, resources.md, presentation.pdf
+  scaffold_workflow.md, resources.md, presentation.pdf, report.pdf
 presentation/  slides (.pptx), speaker script (.md) and logos
 src/           fetch_glofas_openmeteo.py (Open-Meteo Flood API read of the GloFAS v4 cell)
 ```
@@ -126,10 +126,16 @@ python src/fetch_glofas_openmeteo.py
 | A3.1 Problem and data suitability | 21 Dec 2026 | Submitted state (tag `a3.1`) | `notebooks/project/01_data_exploration.ipynb`, proposal, data README, contribution log |
 | A3.2 Baseline and models | 25 Dec 2026 | Complete (tag `a3.2`) | `notebooks/project/02`–`04`, `results/figures/fig_05_baseline_validation.png`, `fig_06_holdout_forecast.png` |
 | A3.3 Validation and evaluation | 30 Dec 2026 | Complete (tag `a3.3`) | `notebooks/project/05_model_evaluation.ipynb`, `results/model_comparison.csv`, `results/model_selection_freeze.md` |
-| A4.1 Final portfolio | 4 Jan 2027 | Complete (tag `a4.1`) | `notebooks/project/06_final_forecast.ipynb`, `results/forecasts.csv`, `docs/presentation.pdf` |
+| A4.1 Final portfolio | 4 Jan 2027 | Complete (tag `a4.1`) | `notebooks/project/06_final_forecast.ipynb`, `results/forecasts.csv`, `docs/presentation.pdf`, `docs/report.pdf` |
 | A4.2 Individual defence | 4 Jan 2027 | Preparation | each member must be ready; contribution evidence in `docs/team_contributions.md` |
 
 Open team items (must be closed before submission): each teammate accepts the GitHub invitation; each teammate records their real contribution and review evidence in `docs/team_contributions.md`; lecturer access via the public link (or invite the lecturer's GitHub account if the class requires it).
+
+## Report
+
+| File | What it is |
+|---|---|
+| `docs/report.pdf` | Standalone 12-page final project report: executive summary, data and quality, EDA, methodology, validation and 2026 test, 2027 forecast, limitations and references, with eight key figures |
 
 ## Presentation
 
