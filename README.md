@@ -102,6 +102,13 @@ docs/
   scaffold_workflow.md, resources.md, presentation.pdf, report.pdf
 presentation/  slides (.pptx), speaker script (.md) and logos
 src/           fetch_glofas_openmeteo.py (Open-Meteo Flood API read of the GloFAS v4 cell)
+app/           standalone Streamlit web app (see Streamlit web app)
+  app.py         entry point: st.navigation over the six pages
+  config.py      project info, team, file paths
+  data_loader.py cached data access + live SARIMA(1,0,0)(0,1,2)12 refit
+  requirements.txt, .streamlit/config.toml
+  views/         home.py, data_explorer.py, eda.py, forecast.py,
+                 model_performance.py, about.py
 ```
 
 ## Repository setup and reproduction
@@ -117,6 +124,41 @@ python src/fetch_glofas_openmeteo.py
 
 3. Run `jupyter notebook` and run `notebooks/project/01` to `06` in order from the repository root. Each notebook finds the root itself, prints the source file and asserts its alignment checks. Notebook 05 takes about 3 minutes because of the 108-origin backtest. Notebook 02 writes `data/processed/model_train.csv` and `model_validation.csv` for 03–04; notebook 05 writes `results/model_comparison.csv`; notebook 06 writes `results/forecasts.csv` and confirms the required outputs exist.
 4. Recorded environment: Python 3.14, pandas 3.1.2, NumPy, statsmodels 0.15.0, scipy, matplotlib, Jupyter/nbconvert 7.18.0; packages listed in `requirements.txt`. Data retrieval and file names are documented in [data/README.md](data/README.md).
+
+## Streamlit web app
+
+An interactive web app lives in `app/`. It is a **standalone** Streamlit app: it reads the committed data, results and figures directly — no API server, database or model file to manage — and refits the frozen SARIMA specification live for the interactive forecast.
+
+```
+data/raw + data/processed  ──▶  statsmodels SARIMA(1,0,0)(0,1,2)12 refit  (interactive forecast)
+results/*.csv, results/figures/*.png  ──▶  Streamlit pages (app/views/)
+```
+
+**Run** (from the repository root):
+
+```bash
+python -m pip install -r app/requirements.txt   # streamlit, pandas, numpy, scipy, statsmodels, matplotlib
+streamlit run app/app.py
+```
+
+Open http://localhost:8501. On the first visit the app reads `data/processed/kratie_glofas_monthly.csv`, the raw daily JSON, `results/model_comparison.csv`, `results/forecasts.csv`, `results/model_selection_freeze.md` and the figures in `results/figures/`.
+
+| Page | What it shows |
+|---|---|
+| **Home** | Project overview, headline cards (359 complete months, SARIMA, held-out 2026 test MAE 3,715 m³/s, 2027 peak 35,353 m³/s) and the 2027 forecast chart with a plain-language planner reading |
+| **Data Explorer** | Monthly discharge chart with period selector, chronological train/validation/test split table, summary statistics, annual means and extremes, seasonal cycle, raw daily API metadata, data table and CSV download |
+| **EDA** | Training-period (1997–2023) figures from notebook 01 — series, annual means/extremes, seasonality, STL, ACF/PACF — and the selected GloFAS cell map |
+| **Forecast** | The frozen January–December 2027 forecast (table, chart, peak/trough cards, CSV download), plus an **interactive SARIMA refit**: choose any complete month as origin and a horizon of 1–36 months |
+| **Model** | Validation (2024–25), 108-origin backtest and held-out 2026 test results for SARIMA, ETS, seasonal naïve and random walk; MAE/RMSE bar charts, backtest error by horizon, diagnostic figures, residual checks and the full frozen protocol |
+| **About** | Team and roles, data provenance, methodology, headline results, limitations and reproducibility |
+
+**Interactive forecast.** The refit uses the frozen specification — SARIMA(1,0,0)(0,1,2)₁₂, `trend='n'`, no preprocessing — fitted only on complete months up to the chosen origin, so no future data leaks in. It returns Gaussian 95% intervals truncated at zero. With origin **2026-11** and horizon **13**, the January–December 2027 rows (steps 2–13) reproduce `results/forecasts.csv` exactly (≤ 0.0001 m³/s difference from statsmodels version rounding).
+
+**Notes**
+
+- The app only reads committed files; it never edits `data/`, `results/` or figures.
+- Numbers reflect the data vintage committed to the repository (2026-12-21: 359 complete months to 2026-11). After refreshing the data or re-running notebooks, reload the app and it picks up the new files; the origin defaults to the latest complete month.
+- Deploying: on Streamlit Community Cloud, point the app at `app/app.py` in this repository. No secrets or backend URL are needed.
 
 ## Progress
 

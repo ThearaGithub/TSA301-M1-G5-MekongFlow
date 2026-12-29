@@ -2,18 +2,19 @@
 
 ## Repository shape
 
-- TSA301 group project forecasting monthly Mekong discharge at Kratie with SARIMA. Canonical executable code is only `src/fetch_glofas_openmeteo.py` and `notebooks/project/01`–`06`; there is no package, test suite, linter, or CI.
+- TSA301 group project forecasting monthly Mekong discharge at Kratie with SARIMA. Canonical executable code is `src/fetch_glofas_openmeteo.py`, `notebooks/project/01`–`06`, and the standalone Streamlit app in `app/`; there is no package, test suite, linter, or CI.
 - Ignore the top-level `figures/` directory (placeholder `.gitkeep` only); the real figures are in `results/figures/`.
 - Notebooks find the repo root by walking up for `requirements.txt` and `notebooks/`; run Jupyter and shell commands from the repo root.
 - Only the Open-Meteo GloFAS v4 retrieval and notebooks `01`–`06` are canonical. Earlier draft/Copernicus extraction material was removed; do not reintroduce it.
 
 ## Commands and verification
 
-- Install: `python -m pip install -r requirements.txt` (pinned environment recorded in `README.md`; Python 3.14).
+- Install: `python -m pip install -r requirements.txt` (root requirements are unpinned; recorded environment Python 3.14 / statsmodels 0.15.0 is in `README.md`).
+- Run the app (has its own unpinned `app/requirements.txt`; run from repo root): `python -m pip install -r app/requirements.txt`, then `streamlit run app/app.py`. It only reads committed data/results/figures and refits the frozen SARIMA spec live; `app/config.py` resolves paths from the repo root; views are Streamlit pages using bare `import config`/`data_loader`, so launch through Streamlit rather than plain `python`.
 - Refresh data only when intentionally updating the vintage: `python src/fetch_glofas_openmeteo.py`. It uses the Open-Meteo Flood API without credentials, runs to `date.today()`, asserts returned cell `12.525°N, 105.975°E` (request `12.52, 105.96`), and **overwrites the tracked** `data/raw/kratie_glofas_daily_openmeteo.json` and `data/processed/kratie_glofas_monthly.csv`. Committed vintage: fetched 2026-12-21, 10,947 usable daily days.
 - Rerun notebooks sequentially from the repo root after any upstream change, e.g. `jupyter nbconvert --to notebook --execute --inplace notebooks/project/05_model_evaluation.ipynb`. Notebook 05 takes roughly 2–3 minutes for the 108-origin backtest. Verification means executing all six in order and confirming no error outputs plus synced outputs.
 - Notebooks communicate through tracked files in `data/processed/`: 02 writes `model_train.csv`, `model_validation.csv`, `split_record.json`; 03 writes `val_predictions_baseline.csv`; 04 writes `val_predictions.csv`; 05 writes `results/model_comparison.csv` and `data/processed/backtest_errors.csv`; 06 writes `results/forecasts.csv`. Rerun every downstream notebook after changing an upstream one.
-- `docs/presentation.pdf` is a manual export of `presentation/TSA301-M1-G5-MekongFlow_Slides.pptx` (25 slides), with no build script. After PPTX edits, re-export with `libreoffice --headless --convert-to pdf --outdir /tmp/opencode presentation/TSA301-M1-G5-MekongFlow_Slides.pptx` and copy the PDF to `docs/presentation.pdf`.
+- `docs/presentation.pdf` is a manual export of `presentation/TSA301-M1-G5-MekongFlow_Slides.pptx` (25 slides), with no build script. After PPTX edits, re-export with LibreOffice (`libreoffice --headless --convert-to pdf --outdir <tempdir> presentation/TSA301-M1-G5-MekongFlow_Slides.pptx`) and copy the PDF to `docs/presentation.pdf`.
 - All 12 current figures are embedded both in `README.md` and in the PPTX (main slides and appendix); `docs/report.pdf` (12 pages) embeds eight current figures and the frozen results. If a figure changes, rerun its notebook, update the README/PPTX embedded image, re-export the presentation PDF and update `docs/report.pdf`; if values change, sync `results/model_comparison.csv`, `results/forecasts.csv`, `README.md`, `results/README.md`, `docs/report.pdf`, `presentation/Speaker_Script.md`, and the slides/notes together.
 
 ## Analysis invariants
