@@ -1,15 +1,15 @@
 # TSA301-M1-G5-MekongFlow
 
 <p align="right">
-<img src="docs/logos/tech/python.png" height="26" alt="Python" title="Python">
-<img src="docs/logos/tech/pandas.png" height="26" alt="pandas" title="pandas">
-<img src="docs/logos/tech/numpy.png" height="26" alt="NumPy" title="NumPy">
-<img src="docs/logos/tech/scipy.png" height="26" alt="SciPy" title="SciPy">
-<img src="docs/logos/tech/statsmodels.png" height="26" alt="statsmodels" title="statsmodels">
-<img src="docs/logos/tech/matplotlib.png" height="22" alt="matplotlib" title="matplotlib">
-<img src="docs/logos/tech/jupyter.png" height="26" alt="Jupyter" title="Jupyter">
-<img src="docs/logos/tech/streamlit.png" height="26" alt="Streamlit" title="Streamlit">
-<img src="docs/logos/tech/github.png" height="26" alt="GitHub" title="GitHub">
+<img src="docs/logos/tech/python.png" height="48" alt="Python" title="Python">
+<img src="docs/logos/tech/pandas.png" height="48" alt="pandas" title="pandas">
+<img src="docs/logos/tech/numpy.png" height="48" alt="NumPy" title="NumPy">
+<img src="docs/logos/tech/scipy.png" height="48" alt="SciPy" title="SciPy">
+<img src="docs/logos/tech/statsmodels.png" height="48" alt="statsmodels" title="statsmodels">
+<img src="docs/logos/tech/matplotlib.png" height="38" alt="matplotlib" title="matplotlib">
+<img src="docs/logos/tech/jupyter.png" height="48" alt="Jupyter" title="Jupyter">
+<img src="docs/logos/tech/streamlit.png" height="48" alt="Streamlit" title="Streamlit">
+<img src="docs/logos/tech/github.png" height="48" alt="GitHub" title="GitHub">
 </p>
 
 Final project for TSA301 Time Series Analysis, Module 1
