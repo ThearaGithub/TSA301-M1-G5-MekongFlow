@@ -149,6 +149,8 @@ python src/fetch_glofas_openmeteo.py
 
 An interactive web app lives in `app/`. It is a **standalone** Streamlit app: it reads the committed data, results and figures directly — no API server, database or model file to manage — and refits the frozen SARIMA specification live for the interactive forecast.
 
+**Live app:** [https://mekongflow-g05.streamlit.app](https://mekongflow-g05.streamlit.app)
+
 ```
 data/raw + data/processed  ──▶  statsmodels SARIMA(1,0,0)(0,1,2)12 refit  (interactive forecast)
 results/*.csv, results/figures/*.png  ──▶  Streamlit pages (app/views/)
