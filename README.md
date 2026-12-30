@@ -1,5 +1,17 @@
 # TSA301-M1-G5-MekongFlow
 
+<p align="right">
+<img src="docs/logos/tech/python.png" height="26" alt="Python" title="Python">
+<img src="docs/logos/tech/pandas.png" height="26" alt="pandas" title="pandas">
+<img src="docs/logos/tech/numpy.png" height="26" alt="NumPy" title="NumPy">
+<img src="docs/logos/tech/scipy.png" height="26" alt="SciPy" title="SciPy">
+<img src="docs/logos/tech/statsmodels.png" height="26" alt="statsmodels" title="statsmodels">
+<img src="docs/logos/tech/matplotlib.png" height="22" alt="matplotlib" title="matplotlib">
+<img src="docs/logos/tech/jupyter.png" height="26" alt="Jupyter" title="Jupyter">
+<img src="docs/logos/tech/streamlit.png" height="26" alt="Streamlit" title="Streamlit">
+<img src="docs/logos/tech/github.png" height="26" alt="GitHub" title="GitHub">
+</p>
+
 Final project for TSA301 Time Series Analysis, Module 1
 
 **Group G05** — **Topic status: Approved** (lecturer feedback recorded in [docs/project_proposal.md](docs/project_proposal.md))
@@ -114,24 +126,10 @@ app/           standalone Streamlit web app (see Streamlit web app)
 
 ## Technology stack
 
-<table>
-<tr align="center">
-<td><img src="docs/logos/tech/python.png" height="46" alt="Python logo"><br><sub><b>Python 3.14</b></sub></td>
-<td><img src="docs/logos/tech/pandas.png" height="46" alt="pandas logo"><br><sub><b>pandas</b></sub></td>
-<td><img src="docs/logos/tech/numpy.png" height="46" alt="NumPy logo"><br><sub><b>NumPy</b></sub></td>
-<td><img src="docs/logos/tech/scipy.png" height="46" alt="SciPy logo"><br><sub><b>SciPy</b></sub></td>
-<td><img src="docs/logos/tech/statsmodels.png" height="46" alt="statsmodels logo"><br><sub><b>statsmodels</b></sub></td>
-</tr>
-<tr align="center">
-<td><img src="docs/logos/tech/matplotlib.png" height="30" alt="matplotlib logo"><br><sub><b>matplotlib</b></sub></td>
-<td><img src="docs/logos/tech/jupyter.png" height="46" alt="Jupyter logo"><br><sub><b>Jupyter</b></sub></td>
-<td><img src="docs/logos/tech/streamlit.png" height="46" alt="Streamlit logo"><br><sub><b>Streamlit</b></sub></td>
-<td><img src="docs/logos/tech/github.png" height="46" alt="GitHub logo"><br><sub><b>GitHub</b></sub></td>
-<td><sub><b>Data</b><br>GloFAS v4 via<br>Open-Meteo Flood API</sub></td>
-</tr>
-</table>
+**Python 3.14** · **pandas** · **NumPy** · **SciPy** · **statsmodels** · **matplotlib** · **Jupyter** · **Streamlit** · **GitHub**  
+**Data:** GloFAS v4 reanalysis via the Open-Meteo Flood API
 
-Python and Jupyter for the six analysis notebooks; pandas and NumPy for data work; statsmodels for SARIMA and ETS; SciPy for statistical tests; matplotlib for the figures; Streamlit for the web viewer in `app/`; GitHub for version control and the public repository. Logos belong to their respective projects.
+Python and Jupyter for the six analysis notebooks; pandas and NumPy for data work; statsmodels for SARIMA and ETS; SciPy for statistical tests; matplotlib for the figures; Streamlit for the web viewer in `app/`; GitHub for version control and the public repository. The tool logos appear at the top right of this README and belong to their respective projects.
 
 ## Repository setup and reproduction
 
