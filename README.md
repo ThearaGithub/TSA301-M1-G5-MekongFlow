@@ -100,6 +100,7 @@ docs/
   project_proposal.md, team_contributions.md, presentation_outline.md, defence_prep.md,
   assessment_rubrics.md, checkpoint_checklist.md, getting_started.md,
   scaffold_workflow.md, resources.md, presentation.pdf, report.pdf
+  logos/tech/    technology logos used in the README, report appendix and slide 26
 presentation/  slides (.pptx), speaker script (.md) and logos
 src/           fetch_glofas_openmeteo.py (Open-Meteo Flood API read of the GloFAS v4 cell)
 app/           standalone Streamlit web app (see Streamlit web app)
@@ -110,6 +111,27 @@ app/           standalone Streamlit web app (see Streamlit web app)
   views/         home.py, data_explorer.py, eda.py, forecast.py,
                  model_performance.py, about.py
 ```
+
+## Technology stack
+
+<table>
+<tr align="center">
+<td><img src="docs/logos/tech/python.png" height="46" alt="Python logo"><br><sub><b>Python 3.14</b></sub></td>
+<td><img src="docs/logos/tech/pandas.png" height="46" alt="pandas logo"><br><sub><b>pandas</b></sub></td>
+<td><img src="docs/logos/tech/numpy.png" height="46" alt="NumPy logo"><br><sub><b>NumPy</b></sub></td>
+<td><img src="docs/logos/tech/scipy.png" height="46" alt="SciPy logo"><br><sub><b>SciPy</b></sub></td>
+<td><img src="docs/logos/tech/statsmodels.png" height="46" alt="statsmodels logo"><br><sub><b>statsmodels</b></sub></td>
+</tr>
+<tr align="center">
+<td><img src="docs/logos/tech/matplotlib.png" height="30" alt="matplotlib logo"><br><sub><b>matplotlib</b></sub></td>
+<td><img src="docs/logos/tech/jupyter.png" height="46" alt="Jupyter logo"><br><sub><b>Jupyter</b></sub></td>
+<td><img src="docs/logos/tech/streamlit.png" height="46" alt="Streamlit logo"><br><sub><b>Streamlit</b></sub></td>
+<td><img src="docs/logos/tech/github.png" height="46" alt="GitHub logo"><br><sub><b>GitHub</b></sub></td>
+<td><sub><b>Data</b><br>GloFAS v4 via<br>Open-Meteo Flood API</sub></td>
+</tr>
+</table>
+
+Python and Jupyter for the six analysis notebooks; pandas and NumPy for data work; statsmodels for SARIMA and ETS; SciPy for statistical tests; matplotlib for the figures; Streamlit for the web viewer in `app/`; GitHub for version control and the public repository. Logos belong to their respective projects.
 
 ## Repository setup and reproduction
 
@@ -177,16 +199,17 @@ Open team items (must be closed before submission): each teammate records their 
 
 | File | What it is |
 |---|---|
-| `docs/report.pdf` | Standalone 12-page final project report: executive summary, data and quality, EDA, methodology, validation and 2026 test, 2027 forecast, limitations and references, with eight key figures |
+| `docs/report.pdf` | Standalone 13-page final project report: executive summary, data and quality, EDA, methodology, validation and 2026 test, 2027 forecast, limitations and references, with eight key figures, plus an appendix page on the Streamlit web app and tool stack |
 
 ## Presentation
 
 | File | What it is |
 |---|---|
-| `presentation/TSA301-M1-G5-MekongFlow_Slides.pptx` | 17 main slides + 8 appendix slides, 16:9, speaker notes on every slide (updated 2026-12-21 with the selected-cell map, refreshed data, re-run results and all figures) |
+| `presentation/TSA301-M1-G5-MekongFlow_Slides.pptx` | 17 main slides + 9 appendix slides, 16:9, speaker notes on every slide (updated 2026-12-21 with the selected-cell map, refreshed data, re-run results and all figures; appendix slide 26 added 2026-12-30 for the Streamlit web app and tool stack) |
 | `presentation/Speaker_Script.md` | Full script, timing, Q&A preparation, numbers cheat sheet, appendix lines |
-| `docs/presentation.pdf` | PDF export of the 25 slides, generated from the current deck |
+| `docs/presentation.pdf` | PDF export of the 26 slides, generated from the current deck |
 | `presentation/logos/` | RUPP, Faculty of Engineering and DSE logos used on the title slide |
+| `docs/logos/tech/` | Technology logos (Python, pandas, NumPy, SciPy, statsmodels, matplotlib, Jupyter, Streamlit, GitHub) used in the README, report appendix and slide 26 |
 
 Run of show: 12 minutes, four speakers, three minutes each (Theara 1–7, Udomvirak 8–10, Youpheng 11–13, Sela 14–17).
 

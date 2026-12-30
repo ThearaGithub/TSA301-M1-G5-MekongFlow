@@ -1,7 +1,7 @@
 # TSA301 M1 · Group G05 · Speaker script
 
 **Project:** Forecasting monthly Mekong discharge at Kratie with SARIMA and exponential smoothing
-**Deck:** `TSA301-M1-G5-MekongFlow_Slides.pptx`, 17 main slides + 8 appendix slides
+**Deck:** `TSA301-M1-G5-MekongFlow_Slides.pptx`, 17 main slides + 9 appendix slides
 **Total time:** 12 minutes presenting + Q&A
 **Format:** 4 speakers, 3 minutes each, in this order
 
@@ -243,11 +243,11 @@
 
 ## Appendix slides (only if a marker asks)
 
-These eight slides are backup. Do not present them in the twelve minutes.
+These nine slides are backup. Do not present them in the twelve minutes.
 
 ### Slide 18. Reproducibility (backup)
 
-> Everything is in the repository. The six project notebooks run in order: 01 exploration, 02 split, 03 baseline, 04 models, 05 validation and the 2026 test, 06 the 2027 forecast. They are executed end to end, and the README gives the commands to rebuild the data and re-run them. Every number on the slides comes from those notebooks and from `results/model_comparison.csv`.
+> Everything is in the repository. The six project notebooks run in order: 01 exploration, 02 split, 03 baseline, 04 models, 05 validation and the 2026 test, 06 the 2027 forecast. They are executed end to end, and the README gives the commands to rebuild the data and re-run them. Every number on the slides comes from those notebooks and from `results/model_comparison.csv`. There is also a small Streamlit app in `app/` that reads the same files; slide 26 covers it.
 
 ### Slide 19. Model equations (backup)
 
@@ -277,6 +277,10 @@ These eight slides are backup. Do not present them in the twelve minutes.
 
 > The level ACF decays slowly and has clear spikes at lags 12 and 24, which is the seasonal cycle. After one seasonal difference, the ACF is close to white noise and the cycle is gone. The lag-1 autocorrelation of the differenced series is 0.411, which implies one autoregressive term. Those diagnostics imply d equals zero, D equals one, one AR term and seasonal moving-average terms: the starting point for the six SARIMA candidates, with the final choice made by AICc and parsimony.
 
+### Slide 26. Web app and tool stack (backup)
+
+> If a marker asks whether there is an interactive view: yes, a small Streamlit app lives in `app/`. It reads the same committed data, results and figures and never writes to them. Six pages: Home, Data Explorer, EDA, Forecast, Model and About. The Forecast page refits the frozen SARIMA(1,0,0)(0,1,2)₁₂ live; with origin 2026-11 and horizon 13 it reproduces `results/forecasts.csv` exactly. The Model page shows the fitted estimates, AIC and BIC. You run it with `streamlit run app/app.py` from the repository root. Deployment is optional and ungraded, so the notebooks and committed results remain our main evidence.
+
 ---
 
 
@@ -299,6 +303,7 @@ Answer in one or two sentences, then stop. Whoever owns the section answers; the
 | Why not Prophet or an LSTM? | 359 monthly observations is small, and classical models are interpretable and reproducible. A benchmark-first comparison is the stronger result at this sample size. | Udomvirak |
 | What about climate change and dams? | That is the main structural risk. Rolling refits help, but the real fix is covariates for upstream storage and rainfall. | Sela |
 | What is the next step? | Observed MRC discharge for validation, then upstream rainfall and reservoir data as exogenous inputs. | Theara |
+| Is there a web app or dashboard? | Yes, an optional Streamlit app in `app/`: six pages reading the committed files, with a live SARIMA refit. Run `streamlit run app/app.py`. Deployment is optional and ungraded (slide 26). | Udomvirak |
 
 **If a question is about code or a number you do not remember:** say "That is in the project notebooks, we can show you the cell after the talk." Do not guess.
 
@@ -355,3 +360,4 @@ Answer in one or two sentences, then stop. Whoever owns the section answers; the
 - [ ] Repository link ready to show if asked: `github.com/ThearaGithub/TSA301-M1-G5-MekongFlow`.
 - [ ] Before 4 January: if `python src/fetch_glofas_openmeteo.py` is re-run after 1 January 2027, re-run notebook 06, check whether the 2027 numbers changed, and re-export `docs/presentation.pdf` if they did.
 - [ ] Every member can open notebooks 01–06 and point to their own contribution evidence in `docs/team_contributions.md`.
+- [ ] App demo ready if asked: `streamlit run app/app.py` opens the six-page viewer; slide 26 covers it.

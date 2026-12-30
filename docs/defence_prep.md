@@ -201,6 +201,9 @@ All four models were scored on identical origins, target months, units and infor
 **What is the biggest risk if someone uses this forecast?**
 Treating the point forecast as a precise flood prediction. The 2026 under-prediction shows the model can miss extreme peaks, so operational use needs observed rainfall/upstream information and an explicit risk margin.
 
+**Is there a web app, and what does it do?**
+Yes. The optional Streamlit app in `app/` (commit `ff71900`) has six pages — Home, Data Explorer, EDA, Forecast, Model and About — and reads only the committed data, results and figures. The Forecast page refits the frozen SARIMA(1,0,0)(0,1,2)₁₂ live; origin 2026-11 with horizon 13 reproduces `results/forecasts.csv` exactly. The Model page shows the fitted coefficients and AIC/BIC. Run it with `streamlit run app/app.py` from the repo root. Deployment is optional and ungraded; the notebooks are the main evidence.
+
 ---
 
 ## 3. Quick file map
@@ -216,4 +219,5 @@ Treating the point forecast as a precise flood prediction. The 2026 under-predic
 | Validation, backtest, residuals, 2026 test | `notebooks/project/05_model_evaluation.ipynb`, `results/model_comparison.csv` |
 | 2027 forecast and intervals | `notebooks/project/06_final_forecast.ipynb`, `results/forecasts.csv` |
 | Presentation flow and Q&A | `docs/presentation.pdf`, `presentation/Speaker_Script.md` |
+| Streamlit web app and tech stack | `app/`, README section "Streamlit web app", `docs/report.pdf` appendix, slide 26 |
 | Team contributions | `docs/team_contributions.md` |
