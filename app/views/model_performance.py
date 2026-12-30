@@ -53,6 +53,34 @@ st.markdown(
 """
 )
 
+# --- Fitted model parameters -------------------------------------------------
+st.subheader("Fitted model: SARIMA(1,0,0)(0,1,2)₁₂")
+fit = data_loader.fit_final_sarima()
+TERM_LABELS = {
+    "ar.L1": "AR(1) lag 1",
+    "ma.S.L12": "Seasonal MA(1) lag 12",
+    "ma.S.L24": "Seasonal MA(2) lag 24",
+    "sigma2": "Innovation variance σ²",
+}
+params = fit["params"].copy()
+params["Term"] = params["term"].map(lambda t: TERM_LABELS.get(t, t))
+params["Estimate"] = params.apply(
+    lambda r: f"{r['estimate']:.4g}" if r["term"] == "sigma2" else f"{r['estimate']:.4f}", axis=1
+)
+params["Std. error"] = params.apply(
+    lambda r: "—" if r["term"] == "sigma2" else f"{r['std_error']:.4f}", axis=1
+)
+params["p-value"] = params.apply(
+    lambda r: "—" if r["term"] == "sigma2" else ("< 0.001" if r["p_value"] < 0.001 else f"{r['p_value']:.3f}"),
+    axis=1,
+)
+st.dataframe(params[["Term", "Estimate", "Std. error", "p-value"]], width="stretch", hide_index=True)
+st.caption(
+    f"MLE estimates on all {fit['nobs']} complete months (1997-01 to 2026-11), trend='n', "
+    f"no preprocessing. AIC {fit['aic']:,.1f} · BIC {fit['bic']:,.1f} · log-likelihood {fit['llf']:,.1f}. "
+    "These are the parameters behind the frozen 2027 forecast from origin 2026-11."
+)
+
 # --- Comparison table -------------------------------------------------------
 st.subheader("All models, all evaluations")
 table = pd.DataFrame(

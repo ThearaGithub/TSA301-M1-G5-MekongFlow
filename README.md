@@ -232,6 +232,6 @@ Defence preparation: [docs/defence_prep.md](docs/defence_prep.md) — the five c
 
 **Data.** River discharge comes from the GloFAS v4 reanalysis (Copernicus Emergency Management Service; DOI 10.24381/cds.a4fdd6b9), developed by the Copernicus Emergency Management Service and the Joint Research Centre, accessed through the Open-Meteo Flood API, which serves the same GloFAS field. The MRC Data Portal is the intended source for observed Kratie discharge if access is granted.
 
-**Software.** Python, with pandas, NumPy, statsmodels, scipy, matplotlib and Jupyter; versions are pinned in `requirements.txt`.
+**Software.** Python, with pandas, NumPy, statsmodels, scipy, matplotlib, Jupyter and Streamlit (web app); package names are listed in `requirements.txt`, and the recorded versions are in the reproduction step above.
 
 **AI assistance.** Generative AI tools were used to help write and debug the analysis code, and to draft and format this README, the explanatory text in the notebooks, and the presentation. Every number reported in this repository was recomputed from the data and checked by the group, which remains responsible for the analysis and its interpretation.

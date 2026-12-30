@@ -5,3 +5,4 @@ pandas
 requests
 scipy
 statsmodels
+streamlit>=1.50

@@ -114,6 +114,36 @@ def load_freeze_text() -> str:
     return config.FREEZE_PATH.read_text(encoding="utf-8")
 
 
+@st.cache_data(show_spinner=False)
+def fit_final_sarima() -> dict:
+    """Fit the frozen SARIMA spec on all complete months and return estimates."""
+    y = load_complete_series()
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        fit = SARIMAX(
+            y,
+            order=config.MODEL_ORDER,
+            seasonal_order=config.MODEL_SEASONAL_ORDER,
+            trend="n",
+        ).fit(disp=False)
+    params = pd.DataFrame(
+        {
+            "term": list(fit.params.index),
+            "estimate": fit.params.to_numpy(),
+            "std_error": fit.bse.to_numpy(),
+            "z": fit.tvalues.to_numpy(),
+            "p_value": fit.pvalues.to_numpy(),
+        }
+    )
+    return {
+        "params": params,
+        "nobs": int(fit.nobs),
+        "aic": float(fit.aic),
+        "bic": float(fit.bic),
+        "llf": float(fit.llf),
+    }
+
+
 # ---------------------------------------------------------------------------
 # Live model refit (interactive forecast page)
 # ---------------------------------------------------------------------------
