@@ -35,6 +35,15 @@ Final project for TSA301 Time Series Analysis, Module 1
 
 Contribution log: [docs/team_contributions.md](docs/team_contributions.md). All three teammates have accepted the collaborator invitations (Youpheng70 on 2026-12-21; Khannudomvirak and Zayn-Trippo confirmed 2026-12-28). The log records only work that was actually done; each member adds their own evidence.
 
+## AI declarations
+
+One signed declaration per member, all dated 30 December 2026, each listing OpenCode (coding agent) and AI chat tools:
+
+- [Khon Sotheara](declarations/TSA301_AI_Declaration_G05_Khon_Sotheara.pdf)
+- [Khann Udomvirak](declarations/TSA301_AI_Declaration_G05_Khann_Udomvirak.pdf)
+- [Cheang Youpheng](declarations/TSA301_AI_Declaration_G05_Cheang_Youpheng.pdf)
+- [Chea Sela](declarations/TSA301_AI_Declaration_G05_Chea_Sela.pdf)
+
 ## Data and forecasting task
 
 - **Source, licence and access date:** GloFAS v4.0 reanalysis (Copernicus Emergency Management Service; DOI 10.24381/cds.a4fdd6b9), accessed through the Open-Meteo Flood API (free, no account, attribution required), first accessed 2026-12-11 and refreshed 2026-12-21 to include the latest daily values. Observed validation source (pending access): MRC Data Portal, Kratie station 014901, https://portal.mrcmekong.org (paid request, USD 2.50).
@@ -115,6 +124,7 @@ docs/
   scaffold_workflow.md, resources.md, report.pdf
   logos/tech/    technology logos used in the README, report appendix and slide 26
 presentation/  slides (.pptx), speaker script (.md) and logos
+declarations/  four signed AI use and academic responsibility declarations (one PDF per member)
 src/           fetch_glofas_openmeteo.py (Open-Meteo Flood API read of the GloFAS v4 cell)
 app/           standalone Streamlit web app (see Streamlit web app)
   app.py         entry point: st.navigation over the six pages
