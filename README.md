@@ -28,10 +28,10 @@ Final project for TSA301 Time Series Analysis, Module 1
 
 | Name | GitHub username | Primary responsibility |
 |---|---|---|
-| Khann Udomvirak | Khannudomvirak | Team leader; registration, proposal and model-selection review; presentation: stationarity and models |
-| Khon Sotheara | ThearaGithub | Data retrieval and checks, EDA, modelling notebooks, README |
+| Khann Udomvirak | Khannudomvirak | Team leader; registration, proposal and model-selection review; Streamlit web app; presentation: stationarity and models |
+| Khon Sotheara | ThearaGithub | Data retrieval and checks, EDA, modelling notebooks 01–06, results, README and report compilation |
 | Cheang Youpheng | Youpheng70 | Evaluation protocol, backtest and residual review; presentation: holdout and backtest |
-| Chea Sela | Zayn-Trippo | Forecast interpretation, decision use and limitations; presentation: forecast and decisions |
+| Chea Sela | Zayn-Trippo | Forecast interpretation, decision use and limitations; repository guidance (AGENTS.md); presentation: forecast and decisions |
 
 Contribution log: [docs/team_contributions.md](docs/team_contributions.md). All three teammates have accepted the collaborator invitations (Youpheng70 on 2026-12-21; Khannudomvirak and Zayn-Trippo confirmed 2026-12-28). The log records only work that was actually done; each member adds their own evidence.
 
@@ -80,6 +80,7 @@ All models are scored on identical origins, target months and units (m³/s) unde
 - **SARIMA is the best of the four models in every evaluation.** Against the seasonal-naïve baseline it lowers MAE by 19 % on validation, 15 % over the 108-origin backtest, and 24 % on the held-out 2026 test.
 - **Residual checks (training fit):** Ljung-Box p = 0.883 (lag 12), 0.227 (24), 0.430 (36): no evidence of remaining linear autocorrelation. Jarque-Bera rejects normality (p ≈ 3e-70); residuals are right-skewed (0.83) with excess kurtosis 4.67, so Gaussian 95 % intervals are a minimum uncertainty band.
 - **Held-out 2026 test was harder than validation.** Test MASE is 1.15 for SARIMA (validation 0.72). The ranking held, but 2026 had a very strong flood peak (August 39,395 and September 41,115 m³/s against SARIMA forecasts of 29,632 and 33,532): the model under-predicted the peak and over-predicted the falling months (bias −523 m³/s). The September 95 % interval (24,906–42,159) did cover the observed 41,115. No setting was changed after seeing the test values; the freeze is recorded in `results/model_selection_freeze.md` and was committed before the 2026 values were added.
+- **Sensitivity checks (notebooks 04–05).** ETS with heuristic initialisation gives a backtest MAE of 3,577 m³/s (estimated initialisation: 3,749), still behind SARIMA (3,253). On training data the top three SARIMA candidates are within 2 AICc points: (1,0,0)(0,1,2) 6,064.8, (1,0,0)(1,1,1) 6,065.1 and (1,0,1)(1,1,1) 6,066.5; the selected order also matches the ACF/PACF and was frozen before 2026. ETS variants considered were ETS(A,N,A) 5,402.9, ETS(A,Ad,M) 5,386.0, ETS(A,N,M) 5,399.0 and ETS(A,Ad,A) 5,430.6 AICc; ETS(A,N,A) was kept as the proposed additive model. The ranking does not depend on these choices.
 
 ## Final forecast and decision support
 
@@ -88,7 +89,7 @@ The final forecast covers **January–December 2027**, from the frozen SARIMA(1,
 - **Peak:** September 2027 at 35,353 m³/s (95 % interval 24,520–46,186), against a 1997–2025 September mean of 32,892 m³/s; August 2027 is 31,661 m³/s (20,828–42,494).
 - **Trough:** March 2027 at 740 m³/s (95 % interval 0–11,559), against a March mean of 1,112 m³/s.
 - **Reading it as a planner:** the model predicts a near-normal year close to the long-run seasonal cycle. The decision-relevant input is the width of the band: the September interval spans about 21,700 m³/s and covers both a moderate and a strong flood season, and the upper bound (about 46,000 m³/s) is the prudent planning ceiling for flood preparedness. The band is truncated at zero because negative discharge is impossible, and it should be read as a minimum width because residuals are fat-tailed.
-- **Before 4 January 2027:** when December 2026 is complete, run `python src/fetch_glofas_openmeteo.py`, update the hardcoded 2026-11 origin and date assertions in `notebooks/project/06_final_forecast.ipynb`, and re-run it; the origin moves to 2026-12 and the 2027 numbers refresh slightly. No model setting changes.
+- **Before the submission deadline (2 January 2027, 23:59 on Teams):** when December 2026 is complete, run `python src/fetch_glofas_openmeteo.py`, update the hardcoded 2026-11 origin and date assertions in `notebooks/project/06_final_forecast.ipynb`, and re-run it; the origin moves to 2026-12 and the 2027 numbers refresh slightly. No model setting changes.
 
 ## Repository layout
 
@@ -190,7 +191,7 @@ Open http://localhost:8501. On the first visit the app reads `data/processed/kra
 | A3.1 Problem and data suitability | 21 Dec 2026 | Submitted state (tag `a3.1`) | `notebooks/project/01_data_exploration.ipynb`, proposal, data README, contribution log |
 | A3.2 Baseline and models | 25 Dec 2026 | Complete (tag `a3.2`) | `notebooks/project/02`–`04`, `results/figures/fig_05_baseline_validation.png`, `fig_06_holdout_forecast.png` |
 | A3.3 Validation and evaluation | 30 Dec 2026 | Complete (tag `a3.3`) | `notebooks/project/05_model_evaluation.ipynb`, `results/model_comparison.csv`, `results/model_selection_freeze.md` |
-| A4.1 Final portfolio | 4 Jan 2027 | Complete (tag `a4.1`) | `notebooks/project/06_final_forecast.ipynb`, `results/forecasts.csv`, `docs/presentation.pdf`, `docs/report.pdf` |
+| A4.1 Final portfolio | 2 Jan 2027, 23:59 (Teams; guide lists 4 Jan) | Complete (tag `a4.1`) | `notebooks/project/06_final_forecast.ipynb`, `results/forecasts.csv`, `docs/presentation.pdf`, `docs/report.pdf` |
 | A4.2 Individual defence | 4 Jan 2027 | Preparation | each member must be ready; contribution evidence in `docs/team_contributions.md` |
 
 Open team items (must be closed before submission): each teammate records their real contribution and review evidence in `docs/team_contributions.md`; lecturer access via the public link (or invite the lecturer's GitHub account if the class requires it).
@@ -199,7 +200,7 @@ Open team items (must be closed before submission): each teammate records their 
 
 | File | What it is |
 |---|---|
-| `docs/report.pdf` | Standalone 13-page final project report: executive summary, data and quality, EDA, methodology, validation and 2026 test, 2027 forecast, limitations and references, with eight key figures, plus an appendix page on the Streamlit web app and tool stack |
+| `docs/report.pdf` | Standalone 14-page final project report: executive summary, data and quality, EDA, methodology, validation and 2026 test, 2027 forecast, limitations and references, with eight key figures, plus appendix pages on the Streamlit web app and tool stack, and on sensitivity checks |
 
 ## Presentation
 

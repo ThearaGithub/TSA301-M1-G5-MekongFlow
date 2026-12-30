@@ -45,10 +45,10 @@ The 2026 test was harder: SARIMA’s MASE rose from 0.72 on validation to 1.15 b
 
 Use only your real work and point to your row in `docs/team_contributions.md` and the relevant commit/file.
 
-- **Khon Sotheara (ThearaGithub):** data retrieval and checks, selected-cell verification, EDA, modelling notebooks, README, report compilation.
-- **Khann Udomvirak (Khannudomvirak):** team leader; registration, proposal and model-selection review; stationarity and models section.
+- **Khon Sotheara (ThearaGithub):** data retrieval and checks, selected-cell verification, EDA, modelling notebooks 01–06, results, README and report compilation.
+- **Khann Udomvirak (Khannudomvirak):** team leader; registration, proposal and model-selection review; Streamlit web app; stationarity and models section.
 - **Cheang Youpheng (Youpheng70):** evaluation protocol review, 108-origin backtest, residual review, held-out test review.
-- **Chea Sela (Zayn-Trippo):** forecast interpretation, decision use and limitations; presentation section on forecast and decisions.
+- **Chea Sela (Zayn-Trippo):** forecast interpretation, decision use and limitations; repository guidance (`AGENTS.md`); presentation section on forecast and decisions.
 
 ### 5. What would you improve?
 
