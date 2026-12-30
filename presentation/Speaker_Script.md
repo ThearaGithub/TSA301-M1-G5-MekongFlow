@@ -358,6 +358,6 @@ Answer in one or two sentences, then stop. Whoever owns the section answers; the
 - [ ] Swap-in plan: if someone is absent, the next speaker reads their notes; every section is written to be readable aloud.
 - [ ] Deck copied to a USB stick and into the group chat (`TSA301-M1-G5-MekongFlow_Slides.pptx`).
 - [ ] Repository link ready to show if asked: `github.com/ThearaGithub/TSA301-M1-G5-MekongFlow`.
-- [ ] Before 2 January 2027, 23:59: if `python src/fetch_glofas_openmeteo.py` is re-run after 1 January 2027, re-run notebook 06, check whether the 2027 numbers changed, and re-export `docs/presentation.pdf` if they did.
+- [ ] Before 2 January 2027, 23:59: if `python src/fetch_glofas_openmeteo.py` is re-run after 1 January 2027, re-run notebook 06, check whether the 2027 numbers changed, and update the slides if they did.
 - [ ] Every member can open notebooks 01–06 and point to their own contribution evidence in `docs/team_contributions.md`.
 - [ ] App demo ready if asked: `streamlit run app/app.py` opens the six-page viewer; slide 26 covers it.

@@ -10,4 +10,4 @@ Every member should be ready to explain the complete workflow and defend their o
 
 Provisional allocation: a short group presentation and demonstration, followed by individual practical defence for each member. Slots depend on confirmed group sizes (43 enrolled students); additional defence slots may be arranged if needed. Every member must have equivalent opportunity to demonstrate competency.
 
-Save the final slides as `docs/presentation.pdf`. Prepare to explain the target and horizon, dataset suitability, baseline, chosen model, leakage safeguards, MAE/RMSE, limitations and your own verifiable contribution. The final presentation and defence are on 4 January 2027. Deployment is optional and ungraded.
+The final slides are `presentation/TSA301-M1-G5-MekongFlow_Slides.pptx`. Prepare to explain the target and horizon, dataset suitability, baseline, chosen model, leakage safeguards, MAE/RMSE, limitations and your own verifiable contribution. The final presentation and defence are on 4 January 2027. Deployment is optional and ungraded.

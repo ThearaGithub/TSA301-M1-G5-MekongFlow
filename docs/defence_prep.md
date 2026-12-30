@@ -218,6 +218,6 @@ Yes. The optional Streamlit app in `app/` (commit `ff71900`) has six pages — H
 | Baseline and models | `notebooks/project/03_baseline_forecasting.ipynb`, `notebooks/project/04_model_implementation.ipynb` |
 | Validation, backtest, residuals, 2026 test | `notebooks/project/05_model_evaluation.ipynb`, `results/model_comparison.csv` |
 | 2027 forecast and intervals | `notebooks/project/06_final_forecast.ipynb`, `results/forecasts.csv` |
-| Presentation flow and Q&A | `docs/presentation.pdf`, `presentation/Speaker_Script.md` |
+| Presentation flow and Q&A | `presentation/TSA301-M1-G5-MekongFlow_Slides.pptx`, `presentation/Speaker_Script.md` |
 | Streamlit web app and tech stack | `app/`, README section "Streamlit web app", `docs/report.pdf` appendix, slide 26 |
 | Team contributions | `docs/team_contributions.md` |

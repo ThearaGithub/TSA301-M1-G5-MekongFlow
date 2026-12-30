@@ -100,7 +100,7 @@ st.markdown(
 - **Outputs:** `results/model_comparison.csv`, `results/forecasts.csv`, `results/model_selection_freeze.md`, `results/figures/`.
 - **Web app:** this Streamlit app lives in `app/` and only reads the committed data, results and figures;
   the interactive forecast refits the frozen SARIMA specification live with statsmodels.
-- **Report and slides:** `docs/report.pdf`, `docs/presentation.pdf`,
+- **Report and slides:** `docs/report.pdf`,
   `presentation/TSA301-M1-G5-MekongFlow_Slides.pptx`.
 """
 )
