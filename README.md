@@ -1,6 +1,6 @@
 # TSA301-M1-G5-MekongFlow
 
-<p align="right">
+<p align="center">
 <img src="docs/logos/tech/python.png" height="48" alt="Python" title="Python">
 <img src="docs/logos/tech/pandas.png" height="48" alt="pandas" title="pandas">
 <img src="docs/logos/tech/numpy.png" height="48" alt="NumPy" title="NumPy">
@@ -129,7 +129,7 @@ app/           standalone Streamlit web app (see Streamlit web app)
 **Python 3.14** · **pandas** · **NumPy** · **SciPy** · **statsmodels** · **matplotlib** · **Jupyter** · **Streamlit** · **GitHub**  
 **Data:** GloFAS v4 reanalysis via the Open-Meteo Flood API
 
-Python and Jupyter for the six analysis notebooks; pandas and NumPy for data work; statsmodels for SARIMA and ETS; SciPy for statistical tests; matplotlib for the figures; Streamlit for the web viewer in `app/`; GitHub for version control and the public repository. The tool logos appear at the top right of this README and belong to their respective projects.
+Python and Jupyter for the six analysis notebooks; pandas and NumPy for data work; statsmodels for SARIMA and ETS; SciPy for statistical tests; matplotlib for the figures; Streamlit for the web viewer in `app/`; GitHub for version control and the public repository. The tool logos appear at the top of this README and belong to their respective projects.
 
 ## Repository setup and reproduction
 
